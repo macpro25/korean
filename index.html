@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3182f6">
+<title>Корейский 초급2: уроки 1–11</title>
+<meta name="claude:search" content="Учебное приложение по корейскому языку для уровня 초급2, уроки 1–11: девять эпизодов, которые проходятся по шагам, по одному экрану на действие: обзор, слова, теория, сцены из дорам, практика, аудирование и письмо. Есть тренажёр слов с карточками и тестом, шпаргалка по грамматике, повтор ошибок и итоговый тест. Выглядит как мобильное приложение с нижним меню, красными карточками и тёмными кадрами с жёлтыми субтитрами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Корейский">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+/* VOICE: дружелюбное учебное приложение, спокойное и чёткое, с кино-нотой
+   IDEA: стриминг дорам: эпизоды, кадры с жёлтыми субтитрами, урок как плеер
+   PICTURE: тёмный экран 16:9 с субтитром и ▶; красная карточка «Сегодня» с прогрессом
+   COLOUR and TYPE: светло-серый фон, белые карточки, синий акцент как в Toss, жёлтый субтитр; Manrope + Pretendard
+   LAYOUT: колонка приложения до 640px, нижнее меню, урок по шагам с кнопкой «Далее» под большим пальцем */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#101013);--ink:light-dark(#191f28,#f2f4f6);--mute:light-dark(#6b7684,#9aa4b2);--line:light-dark(#e5e8eb,#2a2d34);--soft:light-dark(#f2f4f6,#1d1f25);--card:light-dark(#ffffff,#17181d);--red:light-dark(#3182f6,#4c95ff);--blue:light-dark(#1b64da,#8db8ff);--ok:light-dark(#137a4b,#52d394);--okbg:light-dark(#e4f5eb,#12301f);--bad:light-dark(#c2271b,#ff7d70);--badbg:light-dark(#fde8e5,#3a1613);--sub:#ffd84a;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,"Pretendard Variable",sans-serif;line-height:1.12;text-wrap:balance;margin:0}
+.kk{font-family:"Pretendard Variable",Pretendard,sans-serif}
+button{font:inherit;color:inherit}
+b.g{color:var(--blue);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:var(--sat)}
+.top .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 12px}
+.top .ttl{flex:1;font-family:Manrope,"Pretendard Variable",sans-serif;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.speed{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:800;font-size:13px;cursor:pointer;flex:none}
+.speed[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Pretendard Variable",sans-serif;font-size:17px;flex:none;margin-left:6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:var(--sab)}
+.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:700;min-height:58px}
+.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--red)}
+.app{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + var(--sab))}
+.app.player{padding-bottom:calc(120px + var(--sab))}
+.view{animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+<header class="top"><div class="in" id="topIn"></div></header>
+<main class="app" id="app"></main>
+<nav class="tabs" id="tabs" aria-label="Разделы"><div class="in">
+<a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Сегодня</a>
+<a href="#lessons" data-tab="lessons"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="m10 8.5 5 2.5-5 2.5z"/><path d="M8 21h8"/></svg>Уроки</a>
+<a href="#words" data-tab="words"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>Слова</a>
+<a href="#cheat" data-tab="cheat"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Шпаргалка</a>
+<a href="#test" data-tab="test"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.7L16.5 9"/></svg>Тест</a>
+</div></nav>
+
+<style>
+.hi{font-family:Manrope,"Pretendard Variable",sans-serif;font-size:clamp(24px,6vw,30px);margin:6px 0 4px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.hero{background:linear-gradient(135deg,#3182f6,#1b64da);color:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 30px -16px rgba(49,130,246,.7);display:grid;gap:12px;margin:16px 0;position:relative;overflow:hidden;text-decoration:none}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .ep{font-weight:800;font-size:14px;opacity:.9}
+.hero .pat{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:clamp(34px,10vw,52px);line-height:1}
+.hero .ru{font-weight:700;font-size:17px}
+.bar6{height:8px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar6 i{display:block;height:100%;background:#fff;border-radius:9px}
+.hero .go{justify-self:start;background:#fff;color:#18161c;border:0;border-radius:14px;min-height:50px;padding:0 22px;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:var(--ink);display:grid;gap:2px;min-height:92px;cursor:pointer;text-align:left}
+.tile b{font-family:Manrope,"Pretendard Variable",sans-serif;font-size:22px}
+.tile span{font-size:13px;color:var(--mute);font-weight:600}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:62px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:8px 4px;text-align:center;text-decoration:none;color:var(--ink);scroll-snap-align:start}
+.day small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.day b{display:block;font-family:Manrope,"Pretendard Variable",sans-serif;font-size:16px}
+.day i{display:block;width:10px;height:10px;border-radius:50%;margin:6px auto 0;background:var(--line)}
+.day.on i{background:var(--ok)}
+.day.now{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.sec{margin-top:26px}
+.sec h2{font-size:19px;margin-bottom:10px}
+.ep-card{box-shadow:0 1px 2px rgba(0,0,0,.03);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:var(--ink);margin-bottom:10px}
+.ring{--p:0;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:Manrope,"Pretendard Variable",sans-serif;font-size:15px}
+.ring.done{background:var(--ok)}
+.ring.done b{color:var(--ok)}
+.ep-card .pk{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:21px;line-height:1.15}
+.ep-card .st{font-size:13.5px;color:var(--mute);font-weight:600}
+.chev{width:22px;height:22px;stroke:var(--mute);fill:none;stroke-width:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;text-decoration:none;color:var(--ink);font-size:15.5px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--sab));transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:min(92vw,520px);text-align:center;font-size:15px}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+
+<style>
+.pbar{display:flex;gap:4px;flex:1}
+.pbar span{flex:var(--n);height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.pbar span i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .3s}
+.plabel{font-size:13.5px;font-weight:800;color:var(--mute);margin:2px 0 14px;display:flex;justify-content:space-between;gap:8px}
+.plabel button{border:0;background:none;color:var(--blue);font-weight:800;font-size:13.5px;cursor:pointer;padding:0}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + var(--sab))}
+.foot .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.foot .btn{min-height:54px;font-size:16.5px}
+.foot .next{flex:1}
+.fbk{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fbk.ok{background:var(--okbg);color:var(--ok)}
+.fbk.no{background:var(--badbg);color:var(--bad)}
+.fbk.mid{background:var(--card)}
+.fbk b{display:block;font-size:16px;margin-bottom:2px}
+.kicker{font-size:13.5px;font-weight:800;color:var(--red);margin-bottom:6px}
+.cardh{font-size:clamp(22px,5.6vw,28px);margin-bottom:10px}
+.lead{font-size:16.5px;margin:0 0 14px}
+.where{display:grid;gap:8px;margin:12px 0}
+.where div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+.bigpat{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:clamp(38px,11vw,60px);line-height:1;color:var(--red);margin:4px 0 6px}
+.formula{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:clamp(17px,4.4vw,22px);font-weight:700;padding:16px;border-radius:16px;background:var(--ink);color:var(--bg);margin:0 0 14px}
+.formula b{color:var(--sub)}
+.frows{display:grid;gap:8px}
+.frow{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.frow .fl{font-size:13.5px;color:var(--mute);font-weight:700}
+.frow .fv{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:16.5px;font-weight:500}
+.cap{font-size:13.5px;color:var(--mute);font-weight:700;margin:0 0 6px}
+.rules{margin:0;padding-left:22px;display:grid;gap:10px;font-size:16px}
+.trap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:14px}
+.trap .x,.trap .v{border-radius:12px;padding:10px 12px;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:16px}
+.trap .x{background:var(--badbg);color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.trap .v{background:var(--okbg);color:var(--ok);font-weight:700}
+.trap .why{grid-column:1/-1;font-size:14.5px;color:var(--mute)}
+.wlist{display:grid;gap:8px}
+.wrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.wrow .k{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:19px;font-weight:700}
+.wrow .r{font-weight:600}
+.wrow .e{font-size:14px;color:var(--mute)}
+.hide .wrow .r,.hide .wrow .e{filter:blur(6px);transition:filter .2s;cursor:pointer}
+.hide .wrow.peek .r,.hide .wrow.peek .e{filter:none}
+.spk{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);cursor:pointer;display:grid;place-items:center;flex:none}
+.spk svg{width:18px;height:18px;fill:currentColor}
+.spk.on{background:var(--red);color:#fff;border-color:var(--red)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin:0 0 12px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+</style>
+
+<style>
+.screen{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#3a2f3f 0%,#17141a 55%,#0c0b0e 100%);box-shadow:0 18px 40px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);color:#fff;isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6));z-index:-1}
+.screen .tag{position:absolute;top:12px;left:14px;right:14px;font-size:13px;font-weight:700;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen .play{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);cursor:pointer;display:grid;place-items:center}
+.screen .play svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.screen .play.on{background:var(--red)}
+.screen .play.on svg{margin-left:0}
+.screen .subs{position:absolute;left:0;right:0;bottom:11px;padding:0 14px;text-align:center}
+.screen .s1{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:700;color:var(--sub);font-size:clamp(15px,4vw,21px);line-height:1.35;text-shadow:0 2px 6px #000,0 0 2px #000}
+.screen .s1 b.g{color:#fff;text-decoration:underline 2px var(--sub);text-underline-offset:4px}
+.screen .s2{font-size:clamp(13px,3vw,15px);opacity:.92;margin-top:3px;text-shadow:0 1px 4px #000}
+@media(max-width:420px){.screen .play{width:52px;height:52px;top:37%}}
+.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.vid.sh{aspect-ratio:9/16;max-height:72vh;margin:0 auto;max-width:min(100%,calc(72vh*9/16))}
+#ygw{border-radius:18px;overflow:hidden;background:var(--card);min-height:200px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kind{display:inline-block;font-size:13px;font-weight:800;padding:3px 9px;border-radius:7px;background:var(--soft);border:1px solid var(--line);margin:12px 8px 6px 0}
+.src{font-size:14px;color:var(--mute);font-weight:600}
+.bd{font-size:16px;margin:8px 0 12px}
+.yg{display:flex;flex-wrap:wrap;gap:8px}
+.yg a{background:var(--card)!important;font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:999px;padding:0 14px;text-decoration:none;color:var(--blue);background:var(--soft);min-height:42px;display:inline-flex;align-items:center}
+.qt{font-size:clamp(19px,5vw,24px);font-weight:700;margin:4px 0 16px;font-family:"Pretendard Variable",Manrope,sans-serif;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-family:"Pretendard Variable",Manrope,sans-serif;font-size:17px;display:flex;gap:12px;align-items:center;transition:transform .1s}
+.opt:active{transform:scale(.985)}
+.opt .n{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:14px;color:var(--mute);flex:none}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.ok .n{border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt.no .n{border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.listen{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.bigplay{width:76px;height:76px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 10px 24px -10px var(--red)}
+.bigplay svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.bigplay.on svg{margin-left:0}
+.dlg{display:grid;gap:8px;margin:0 0 14px;font-family:"Pretendard Variable",Pretendard,sans-serif;background:var(--card);border-radius:14px;padding:12px 14px}
+.dlg div{display:flex;gap:10px}
+.dlg b{flex:none;width:20px;color:var(--red)}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:14px;font:17px/1.5 "Pretendard Variable",Manrope,sans-serif;resize:vertical}
+.count{font-size:14px;font-weight:800;color:var(--mute);margin-top:8px}
+.count.ok{color:var(--ok)}
+.score-big{display:flex;gap:12px;margin:14px 0}
+.score-big div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.score-big b{display:block;font-family:Manrope,"Pretendard Variable",sans-serif;font-size:26px}
+.score-big span{font-size:13.5px;color:var(--mute);font-weight:700}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + var(--sab));max-height:80vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:17px;margin-bottom:12px}
+.jump{display:grid;gap:8px}
+.jump button{display:flex;justify-content:space-between;align-items:center;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font-weight:700;cursor:pointer;text-align:left}
+.jump button small{color:var(--mute);font-weight:700}
+</style>
+
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:light-dark(#e5e8eb,#1d1f25);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:12px 0}
+.seg button{border:0;border-radius:10px;min-height:42px;background:transparent;font-weight:800;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat3 div{border-radius:14px;padding:10px 12px;background:var(--card);border:1px solid var(--line)}
+.stat3 b{display:block;font-family:Manrope,"Pretendard Variable",sans-serif;font-size:20px}
+.stat3 span{font-size:13px;font-weight:700;color:var(--mute)}
+.fc{perspective:1000px;margin:14px 0}
+.fc-in{position:relative;min-height:300px;border-radius:24px;cursor:pointer}
+.fc-face{position:absolute;inset:0;border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border:1.5px solid var(--line);background:var(--card)}
+.fc-face.back{display:none}
+.fc.flip .fc-face.front{display:none}
+.fc.flip .fc-face.back{display:flex;animation:in .2s ease}
+.fc .big{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:clamp(32px,9vw,44px);font-weight:700;line-height:1.2}
+.fc .tr{font-size:22px;font-weight:800}
+.fc .ex{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:16px}
+.fc .hint{font-size:13.5px;color:var(--mute);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{min-height:56px}
+.btn.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.btn.yes{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--line)}
+.dot.l0{background:var(--bad)}.dot.l1{background:#e6a100}.dot.l2{background:var(--ok)}
+details.ch{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:10px;overflow:hidden}
+details.ch summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px}
+details.ch summary::-webkit-details-marker{display:none}
+details.ch summary .pk{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:22px;flex:1}
+details.ch summary small{color:var(--mute);font-weight:700;font-size:13.5px}
+details.ch .body{padding:0 16px 16px}
+.exl{display:flex;gap:10px;align-items:center;margin-top:8px;font-family:"Pretendard Variable",Pretendard,sans-serif}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sheet"></div>
+
+<script>
+{
+const T=[
+{id:'t1',ep:1,les:'Урок 1',day:'10 дек',ko:'-(으)러 가다/오다',ru:'иду / прихожу, чтобы…',
+hero:['친구를 {만나러} 서울에 왔어요.','Я приехал в Сеул, чтобы встретиться с другом.'],
+intro:'Эта форма отвечает на вопрос «зачем идёшь?». Цель ставим перед глаголом движения: «иду в банк, чтобы поменять деньги». В Сеуле ты говоришь так каждый день: про столовую, банк, друзей, спортзал.',
+where:['«Куда идёшь?» — «Иду поесть» (밥 먹으러 가요)','Объяснить, зачем приехал в Корею','Позвать друга погулять: 놀러 와요!'],
+words:[['헬스장','тренажёрный зал','운동하러 헬스장에 가요.','Иду в зал позаниматься.'],['미용실','парикмахерская','미용실에 자주 가요?','Часто ходишь в парикмахерскую?'],['머리를 자르다','стричься','머리를 자르러 미용실에 가요.','Иду в парикмахерскую постричься.'],['세탁소','химчистка','코트를 맡기러 세탁소에 가요.','Иду в химчистку сдать пальто.'],['반납하다','сдавать, возвращать (книгу)','책을 반납하러 도서관에 가요.','Иду в библиотеку сдать книгу.'],['환전하다','менять валюту','환전하러 은행에 가요.','Иду в банк поменять деньги.'],['데리러 가다','ехать за кем-то, забрать','공항에 친구를 데리러 가요.','Еду в аэропорт забрать друга.'],['짐을 찾다','забирать багаж, вещи','짐을 찾으러 왔어요.','Я пришёл забрать вещи.'],['들르다','заскочить, зайти по пути','커피를 사러 카페에 잠깐 들러요.','Заскакиваю в кафе купить кофе.'],['놀이공원','парк аттракционов','주말에 놀이공원에 놀러 가요.','В выходные иду в парк аттракционов.']],
+th:{f:'цель-<b>(으)러</b> + 가다 / 오다 / 다니다',
+head:['Основа кончается на','Что добавляем','Примеры'],
+rows:[['гласную или ㄹ','-러','보다 → 보러 · 놀다 → 놀러 · 만들다 → 만들러'],['согласную','-으러','먹다 → 먹으러 · 찾다 → 찾으러 · 읽다 → 읽으러'],['ㄷ-неправильный (урок 2)','ㄷ → ㄹ + 으러','듣다 → 들으러 · 걷다 → 걸으러'],['ㅂ-неправильный','ㅂ → 우러','돕다 → 도우러']],
+rules:['Перед 러 стоит только действие (глагол). Прилагательные нельзя: «красиво-러» не бывает.','После 러 — только движение: 가다, 오다, 다니다, 나가다, 들어오다, 들르다.','Время ставим только в конце: 먹으러 <b>갔어요</b>, 먹으러 <b>갈 거예요</b>.','Место можно не называть: «어디 가요?» — «밥 먹으러 가요».'],
+traps:[['먹었으러 갔어요','먹으러 갔어요','Прошедшее время перед 러 не ставится.'],['공부하러 해요','공부하러 가요','После 러 нужен глагол движения.'],['찾러 가요','찾으러 가요','찾- кончается на согласную → -으러.']]},
+scenes:[{kind:'фильм',src:'Фильм «Сейчас иду к тебе» · 지금 만나러 갑니다 (2018, Со Джи-соп и Сон Е-джин)',ko:'지금 {만나러} 갑니다',ru:'Сейчас иду, чтобы встретиться (с тобой).',bd:'Само название фильма: 만나다 → 만나<b>러</b> + 갑니다 (формальное -ㅂ니다). Цель — встретиться, движение — иду.',vid:'w_TvJGKn8IQ',q:'지금 만나러 갑니다 소지섭 손예진 장면'},
+{kind:'частая реплика',src:'Почти в каждой дораме, когда зовут поесть',ko:'밥 {먹으러} 가자!',ru:'Пошли поедим!',bd:'먹다 → 먹<b>으러</b> (согласная ㄱ). 가자 — разговорное «давай пойдём».',q:'드라마 밥 먹으러 가자 장면'},
+{kind:'ток-шоу',src:'Ток-шоу MBC «놀러와» с Ю Джэ Соком',ko:'{놀러} 와',ru:'Приходи в гости (погулять)!',bd:'놀다 → 놀<b>러</b> (основа на ㄹ — просто -러) + 와 (разговорное «приходи»).',q:'MBC 놀러와 유재석'}],
+yg:['먹으러 가','놀러 와','만나러 왔어요'],
+mc:[{q:'책을 ___ 도서관에 가요.',o:['빌리러','빌려러','빌리면','빌리고'],e:'빌리- кончается на гласную → 빌리러.'},
+{q:'친구를 ___ 공항에 갔어요.',o:['데리러','데렸으러','데리면','데리는데'],e:'Прошедшее время только в конце: 데리러 갔어요.'},
+{q:'머리를 ___ 미용실에 가요.',o:['자르러','자르으러','잘라러','자를러'],e:'Основа 자르- на гласную → просто -러.'},
+{q:'주말에 같이 ___ 갈래요?',o:['놀러','놀으러','노러','놀아러'],e:'Основа на ㄹ ведёт себя как гласная: 놀러.'},
+{q:'Какое предложение правильное?',o:['돈을 찾으러 은행에 가요.','돈을 찾으러 은행에서 공부해요.','돈을 찾았으러 은행에 갔어요.','돈을 찾러 은행에 가요.'],e:'Нужно: правильное -으러 + глагол движения.'},
+{q:'A: 어디에 가요?  B: ___',o:['점심 먹으러 식당에 가요.','점심 먹으러 식당이에요.','점심 먹으면 가요.','점심 먹으러 해요.'],e:'Ответ «зачем + куда + иду».'}],
+li:[{d:[['A','민수 씨, 어디 가요?'],['B','은행에 가요. 환전하러 가요.']],q:'Зачем Минсу идёт в банк?',o:['поменять валюту','снять деньги','встретить друга','сдать книгу'],e:'환전하러 = чтобы поменять валюту.'},
+{d:[['A','어제 공항에 왜 갔어요?'],['B','동생을 데리러 갔어요. 동생이 한국에 놀러 왔어요.']],q:'Зачем младший брат (сестра) приехал в Корею?',o:['погулять, отдохнуть','учиться','работать','лечиться'],e:'놀러 왔어요 = приехал погулять.'},
+{d:[['A','이따가 같이 저녁 먹으러 갈래요?'],['B','미안해요. 오늘은 운동하러 헬스장에 가요. 내일 어때요?']],q:'Что B делает сегодня?',o:['идёт в спортзал','идёт ужинать','идёт в парикмахерскую','остаётся дома'],e:'운동하러 헬스장에 가요. 이따가 = чуть позже.'}],
+wr:{tr:[['Я иду в банк поменять деньги.',['환전하러 은행에 가요','은행에 환전하러 가요','저는 환전하러 은행에 가요']],['Друг пришёл ко мне в гости (погулять).',['친구가 우리 집에 놀러 왔어요','친구가 저희 집에 놀러 왔어요','친구가 놀러 왔어요']],['В выходные пойду в парикмахерскую постричься.',['주말에 머리를 자르러 미용실에 갈 거예요','주말에 미용실에 머리를 자르러 갈 거예요']]],need:'러',needL:'-(으)러',free:'Напиши 4 предложения: куда ты ходишь в Сеуле и зачем (банк, столовая, библиотека, 헬스장…).',freeRe:'러(\\s|[.!?]|$)',freeMin:3}},
+
+{id:'t2',ep:2,les:'Урок 2',day:'11 дек',ko:'ㄷ 불규칙',ru:'듣다 → 들어요: ㄷ превращается в ㄹ',
+hero:['선생님 말을 잘 {들어요}.','Внимательно слушаю учителя.'],
+intro:'У нескольких частых глаголов на ㄷ перед гласной ㄷ меняется на ㄹ. Главные — 듣다 (слушать), 걷다 (идти пешком), 묻다 (спрашивать). Ты слышишь их каждый день: «послушай», «пешком», «спроси».',
+where:['Спросить дорогу и понять ответ на слух','Сказать, что идёшь пешком','Рассказать, какую музыку слушаешь'],
+words:[['건너다','переходить (дорогу)','길을 건너요.','Перехожу дорогу.'],['횡단보도','пешеходный переход','횡단보도에서 건너세요.','Переходите по переходу.'],['신호등','светофор','신호등이 빨간색이에요.','На светофоре красный.'],['쭉','прямо, не сворачивая','쭉 걸어가세요.','Идите всё прямо.'],['골목','переулок','골목으로 들어가세요.','Сверните в переулок.'],['알아듣다','понимать на слух','천천히 말하면 알아들어요.','Если говорить медленно — понимаю.'],['묻다','спрашивать','길을 물었어요.','Я спросил дорогу.'],['믿다','верить','저를 믿어요?','Вы мне верите?'],['싣다','грузить, класть (в машину)','짐을 차에 실었어요.','Положил вещи в машину.'],['이어폰','наушники','이어폰으로 음악을 들어요.','Слушаю музыку в наушниках.']],
+th:{f:'ㄷ + гласная → <b>ㄹ</b> · ㄷ + согласная → ㄷ',
+head:['Форма','듣다','걷다','묻다'],
+rows:[['-아/어요','들어요','걸어요','물어요'],['-았/었어요','들었어요','걸었어요','물었어요'],['-(으)세요','들으세요','걸으세요','물으세요'],['-(으)면','들으면','걸으면','물으면'],['-고 (согласная)','듣고','걷고','묻고'],['-습니다','듣습니다','걷습니다','묻습니다']],
+rules:['Смотри на первую букву окончания: гласная (아/어/으) → ㄷ становится ㄹ.','Согласная (고, 지만, 습니다) → ㄷ остаётся.','Не все ㄷ-глаголы такие. 받다, 닫다, 믿다 — «крепкие», не меняются: 받아요, 닫아요, 믿어요.','Запомни пару: «듣-걷-묻 тают в ㄹ, 받-닫-믿 крепкие».'],
+traps:[['듣어요','들어요','Перед гласной ㄷ → ㄹ.'],['받어요 / 발아요','받아요','받다 — правильный глагол, ㄷ не меняется.'],['걸고','걷고','Перед согласной ㄷ остаётся.']]},
+scenes:[{kind:'дорама',src:'«Кофейный принц» · 커피프린스 1호점 (MBC, 2007), 10 серия. Хан Гёль (Гон Ю). Видео — шортс с этой сценой',ko:'딱 한 번만 말할 거니까 잘 {들어}.',ru:'Скажу только один раз, так что слушай внимательно.',bd:'듣다 → <b>들어</b> (разговорное «слушай»). Перед гласной 어 ㄷ стала ㄹ.',vid:'UcceEnaBc7g',sh:1,q:'커피프린스 1호점 10회 한결 고백 잘 들어'},
+{kind:'дорама',src:'«Токкэби» · 도깨비 (tvN, 2016), 2 серия. Ынтак (Ким Го-ын)',ko:'함께 {걸어서} 영광이죠?',ru:'Вам ведь за честь пройтись со мной?',bd:'걷다 → <b>걸어서</b> (идти пешком + -아서). В конце -죠? — это наш урок 11.',q:'도깨비 2회 레드카펫 함께 걸어서 영광이죠'},
+{kind:'частая реплика',src:'Во время спора в дораме',ko:'내 말 좀 {들어} 봐.',ru:'Да послушай же меня.',bd:'듣다 → 들어 + 보다 (тема 6: «попробуй»). Буквально «попробуй послушать».',q:'드라마 내 말 좀 들어 봐 장면'}],
+yg:['들어 봐','걸어서','물어봤어요'],
+mc:[{q:'매일 음악을 ___.',o:['들어요','듣어요','들아요','듣요'],e:'Перед гласной 어 → 들어요.'},
+{q:'집에서 학교까지 ___ 가요.',o:['걸어서','걷어서','걸서','걸으서'],e:'걷다 + -어서 → 걸어서.'},
+{q:'모르면 선생님께 ___.',o:['물어보세요','묻어보세요','물보세요','묻으보세요'],e:'묻다 → 물어 + 보세요.'},
+{q:'Закрываю дверь: 문을 ___.',o:['닫아요','달아요','닫어요','달어요'],e:'닫다 — правильный: 닫아요. 달아요 — это «сладко».'},
+{q:'음악을 ___ 공부해요.',o:['듣고','들고','들어고','들으고'],e:'-고 начинается с согласной → ㄷ остаётся. 들고 значит «держа в руках».'},
+{q:'선생님 말을 다 ___?',o:['알아들었어요','알아듣었어요','알아들었요','알아듣어요'],e:'알아듣다 → 알아들었어요.'}],
+li:[{d:[['A','실례합니다. 학교까지 어떻게 가요?'],['B','쭉 걸어가세요. 횡단보도를 건너면 오른쪽에 있어요.']],q:'Что нужно сделать по дороге?',o:['перейти по переходу','сесть на автобус','спросить полицейского','повернуть налево'],e:'횡단보도를 건너면 = если перейти по переходу.'},
+{d:[['A','수업 시간에 선생님 말을 다 알아들었어요?'],['B','아니요, 너무 빨라서 못 알아들었어요. 그래서 다시 물어봤어요.']],q:'Что сделал B?',o:['переспросил','записал на диктофон','ушёл','промолчал'],e:'다시 물어봤어요 = спросил ещё раз.'},
+{d:[['A','요즘 무슨 노래를 들어요?'],['B','아이유 노래를 자주 들어요. 걸을 때 이어폰으로 들어요.']],q:'Когда B слушает музыку?',o:['когда идёт пешком','перед сном','на уроке','в автобусе'],e:'걸을 때 = когда иду пешком.'}],
+wr:{tr:[['Я каждый день хожу в школу пешком.',['매일 학교에 걸어서 가요','매일 걸어서 학교에 가요','저는 매일 학교에 걸어서 가요']],['Я спросил дорогу у человека.',['사람에게 길을 물어봤어요','사람한테 길을 물어봤어요','사람에게 길을 물었어요','사람한테 길을 물었어요']],['Вчера слушал корейские песни.',['어제 한국 노래를 들었어요']]],need:'들|걸|물',needL:'ㄷ→ㄹ',free:'Напиши 3–4 предложения про дорогу в школу: как идёшь, что слушаешь, у кого спрашиваешь.',freeRe:'들어|들었|들으|걸어|걸었|걸으|물어|물었|물으',freeMin:2}},
+
+{id:'t3',ep:3,les:'Урок 3',day:'12 дек',ko:'-아/어 주다',ru:'сделать для кого-то · «сделайте, пожалуйста»',
+hero:['사진 좀 {찍어 주세요}.','Сфотографируйте, пожалуйста.'],
+intro:'-아/어 주다 значит «сделать что-то для кого-то». Форма -아/어 주세요 — самая полезная просьба в Корее: в магазине, кафе, такси, на уроке.',
+where:['Попросить скидку на рынке: 깎아 주세요','Попросить учителя: 천천히 말해 주세요','Предложить помощь старшему: 도와드릴까요?'],
+words:[['빌려주다','давать взаймы','펜 좀 빌려줄래요?','Одолжишь ручку?'],['깎아 주다','сделать скидку','좀 깎아 주세요.','Сделайте скидку, пожалуйста.'],['포장하다','упаковать, взять с собой','이거 포장해 주세요.','Это с собой, пожалуйста.'],['영수증','чек','영수증 주세요.','Дайте чек, пожалуйста.'],['봉투','пакет','봉투 필요하세요?','Вам нужен пакет?'],['데려다주다','проводить, отвезти','집까지 데려다줄게요.','Провожу до дома.'],['부탁하다','просить (об услуге)','하나만 부탁해도 돼요?','Можно одну просьбу?'],['드리다','давать (вежливо, старшему)','선생님께 선물을 드렸어요.','Подарил учителю подарок.'],['대신','вместо','제가 대신 해 줄게요.','Сделаю вместо тебя.'],['돌려주다','возвращать (вещь)','내일 돌려줄게요.','Завтра верну.']],
+th:{f:'основа + <b>-아/어 주다</b> · просьба: <b>-아/어 주세요</b>',
+head:['Глагол','Форма','Как сказать'],
+rows:[['찍다 (гласная ㅣ)','찍어 주다','사진 찍어 주세요'],['깎다 (ㅏ)','깎아 주다','좀 깎아 주세요'],['하다','해 주다','포장해 주세요'],['쓰다 (ㅡ выпадает)','써 주다','여기에 써 주세요'],['돕다 (ㅂ)','도와주다','도와주세요'],['듣다 (ㄷ)','들어 주다','제 말 좀 들어 주세요']],
+rules:['Строим как -아/어요, только вместо 요 ставим 주다: 찍어요 → 찍어 주다.','주세요 — просьба. 줄래요? — мягкая просьба другу. 줬어요 — «сделал для меня».','Старшему предлагаем помощь через 드리다: 도와드릴까요? 들어 드릴까요?','Кому: 저한테 / 저에게 (мне), 친구한테. Старшему — 께.'],
+traps:[['문을 여세요 (как просьба)','문 좀 열어 주세요','열으세요/여세요 — это приказ. Вежливая просьба — с 주세요.'],['할머니, 도와줄까요?','할머니, 도와드릴까요?','Старшему — 드리다.'],['친구가 우산을 빌렸어요 (= дал мне)','친구가 우산을 빌려줬어요','빌리다 — брать. 빌려주다 — давать.']]},
+scenes:[{kind:'дорама',src:'Дорама · 밥 잘 사주는 예쁜 누나 (JTBC, 2018), англ. Something in the Rain',ko:'밥 잘 {사주는} 예쁜 누나',ru:'Красивая нуна, которая хорошо угощает едой',bd:'사다 (покупать) → <b>사 주다</b> = купить для кого-то, угостить. -는 — форма-определение, её пройдёте позже.',vid:'LnvubPR5oHI',q:'밥 잘 사주는 예쁜 누나 명장면'},
+{kind:'дорама',src:'Дорама · 날 녹여주오 (tvN, 2019), англ. Melting Me Softly',ko:'날 {녹여주오}',ru:'Растопи меня',bd:'녹이다 (растапливать) → <b>녹여 주다</b>. -오 — старинное вежливое окончание, в жизни скажут 녹여 주세요.',q:'날 녹여주오 지창욱 원진아'},
+{kind:'частая реплика',src:'Любой триллер или сцена опасности',ko:'{살려 주세요}!',ru:'Помогите! Спасите!',bd:'살리다 (спасать) → <b>살려 주세요</b>. Буквально «спасите для меня».',q:'드라마 살려 주세요 장면'}],
+yg:['도와주세요','말해 주세요','빌려줄래'],
+mc:[{q:'사진 좀 ___ 주세요.',o:['찍어','찍고','찍으면','찍아'],e:'찍- (гласная ㅣ) → 찍어 주세요.'},
+{q:'На рынке: 좀 ___ 주세요.',o:['깎아','깎어','깎으러','깎고'],e:'깎- (ㅏ) → 깎아 주세요.'},
+{q:'Друг дал мне зонт: 친구가 저에게 우산을 ___.',o:['빌려줬어요','빌렸어요','빌리러 갔어요','빌려줘요?'],e:'빌려주다 = дать взаймы. 빌렸어요 = взял сам.'},
+{q:'Бабушке: 할머니, 제가 ___?',o:['도와드릴까요','도와줄까요','돕아드릴까요','도와주세요'],e:'Старшему предлагаем помощь с 드리다.'},
+{q:'В кафе (с собой): 커피 ___ 주세요.',o:['포장해','포장하','포장해서','포장하러'],e:'하다 → 해 주세요.'},
+{q:'Учителю: 천천히 ___ 주세요.',o:['말해','말하','말해서','말하고'],e:'말하다 → 말해 주세요.'}],
+li:[{d:[['A','주문하시겠어요?'],['B','아메리카노 한 잔 주세요. 포장해 주세요.'],['A','영수증 드릴까요?'],['B','아니요, 괜찮아요.']],q:'Что B НЕ взял?',o:['чек','кофе','стакан','сдачу'],e:'영수증 드릴까요? — 아니요, 괜찮아요.'},
+{d:[['A','이 사과 얼마예요?'],['B','만 원이에요.'],['A','좀 깎아 주세요.'],['B','그럼 구천 원에 드릴게요.']],q:'За сколько продали яблоки?',o:['9 000 вон','10 000 вон','8 000 вон','19 000 вон'],e:'구천 원 = 9 000 вон.'},
+{d:[['A','민수 씨, 펜 좀 빌려줄래요?'],['B','네, 여기요. 나중에 꼭 돌려주세요.']],q:'О чём попросил A?',o:['одолжить ручку','купить ручку','вернуть книгу','подождать'],e:'펜 좀 빌려줄래요? = одолжишь ручку?'}],
+wr:{tr:[['Скажите, пожалуйста, ещё раз.',['다시 말해 주세요','다시 한번 말해 주세요','한 번 더 말해 주세요']],['Друг одолжил мне зонт.',['친구가 우산을 빌려줬어요','친구가 저에게 우산을 빌려줬어요','친구가 저한테 우산을 빌려줬어요']],['(старшему) Вам помочь?',['도와드릴까요','제가 도와드릴까요']]],need:'주|드',needL:'주다 / 드리다',free:'Ты в кафе или магазине в Сеуле. Напиши 4 просьбы продавцу с -아/어 주세요.',freeRe:'주세요|줄래요|주시겠어요',freeMin:3}},
+
+{id:'t4',ep:4,les:'Урок 4',day:'13 дек',ko:'-(으)면',ru:'если / когда (всякий раз)',
+hero:['시간이 {있으면} 같이 가요.','Если будет время, пойдём вместе.'],
+intro:'-(으)면 — это «если» и «когда (всякий раз)». Сначала условие, потом результат. После -(으)면 можно просить и предлагать, это его плюс по сравнению с -아서.',
+where:['Договориться: «если будет время — созвонимся»','Сказать «достаточно…»: 여기에 쓰면 돼요','Сказать «нельзя»: -(으)면 안 돼요'],
+words:[['만약','если вдруг','만약 비가 오면 집에 있을게요.','Если вдруг пойдёт дождь, буду дома.'],['시간이 나다','появиться свободному времени','시간이 나면 연락할게요.','Как будет время, напишу.'],['졸리다','хотеть спать','졸리면 커피를 마셔요.','Когда хочется спать, пью кофе.'],['심심하다','скучно (нечего делать)','심심하면 놀러 와요.','Если скучно, приходи.'],['목마르다','хотеть пить','목마르면 물 드세요.','Если хотите пить, пейте воду.'],['배부르다','быть сытым','많이 먹어서 배불러요.','Много съел, я сыт.'],['나중에','потом, позже','나중에 전화할게요.','Позвоню потом.'],['늦잠을 자다','проспать','늦잠을 자서 늦었어요.','Проспал и опоздал.'],['생기다','появиться, возникнуть','문제가 생기면 전화하세요.','Если будет проблема, звоните.'],['방학','каникулы','방학이 되면 고향에 가요.','На каникулах еду домой.']],
+th:{f:'условие-<b>(으)면</b> + результат',
+head:['Основа','Форма','Примеры'],
+rows:[['на гласную или ㄹ','-면','가면 · 살면 · 만들면'],['на согласную','-으면','먹으면 · 있으면 · 없으면'],['ㅂ-неправильная','ㅂ → 우면','춥다 → 추우면 · 어렵다 → 어려우면'],['ㄷ-неправильная','ㄷ → ㄹ + 으면','듣다 → 들으면 · 걷다 → 걸으면'],['существительное','(이)면','학생이면 · 친구면']],
+rules:['Будущее время в условии не нужно: 내일 비가 오면 (не «올 거면»).','После -(으)면 можно просьбу и приглашение: 시간이 있으면 같이 가요!','-(으)면 되다 = «достаточно, просто»: 여기에 이름을 쓰면 돼요.','-(으)면 안 되다 = «нельзя» (пригодится в теме 7).'],
+traps:[['춥면','추우면','춥다 — ㅂ-неправильный.'],['시간이 있어서 같이 가요!','시간이 있으면 같이 가요!','После -아서 приглашать нельзя, после -(으)면 можно.'],['비가 와면','비가 오면','오- на гласную → просто -면.']]},
+scenes:[{kind:'дорама',src:'«Токкэби» · 도깨비 (tvN, 2016). Санни (Ю Ин-на), хозяйка курочной, своей подработчице',ko:'안 보일 때 더 열심히 {하면} 사장은 몰라.',ru:'Если стараться, когда тебя не видят, хозяйка всё равно не узнает.',bd:'하다 → 하<b>면</b>. Дальше она говорит «알바생, 놀아» — «подработчица, отдыхай».',vid:'OV8Q5b7FtEY',sh:1,q:'도깨비 써니 알바생 놀아'},
+{kind:'наш пересказ',src:'«Ответ 1988» · 응답하라 1988 (tvN, 2015). Мысль из закадрового текста, не дословно',ko:'첫눈 오는 날 {고백하면} 90% 성공해요.',ru:'Если признаться в день первого снега, в 90% случаев получится.',bd:'고백하다 → 고백하<b>면</b>. Это наш пересказ идеи из сериала, а не точная цитата.',q:'응답하라 1988 첫눈 고백 성공률'},
+{kind:'шоу',src:'Развлекательное шоу MBC · 놀면 뭐하니? (с 2019, Ю Джэ Сок)',ko:'{놀면} 뭐하니?',ru:'Чем заняться, если просто бездельничать?',bd:'놀다 → 놀<b>면</b> (ㄹ-основа: просто -면). 뭐하니 — разговорное «что делаешь?».',q:'놀면 뭐하니 유재석'}],
+yg:['시간 있으면','비가 오면','하면 돼요'],
+mc:[{q:'시간이 ___ 같이 영화 봐요.',o:['있으면','있면','있어서','있으러'],e:'있- на согласную → 있으면.'},
+{q:'날씨가 ___ 따뜻하게 입으세요.',o:['추우면','춥으면','춥면','추워면'],e:'춥다 → 추우면.'},
+{q:'문제가 ___ 저한테 전화하세요.',o:['생기면','생겨서','생기러','생기는데'],e:'Условие + просьба → -(으)면.'},
+{q:'«Достаточно написать здесь имя»: 여기에 이름을 ___ 돼요.',o:['쓰면','써면','쓰으면','쓰러'],e:'-(으)면 되다 = достаточно. 쓰- на гласную → 쓰면.'},
+{q:'음악을 ___ 기분이 좋아져요.',o:['들으면','듣으면','들면','듣면'],e:'듣다 → 들으면.'},
+{q:'Где -(으)면 правильно?',o:['내일 비가 오면 집에 있을게요.','어제 비가 오면 집에 있었어요.','내일 비가 와면 집에 있을게요.','내일 비가 오면서 집에 있을게요.'],e:'Условие про будущее, форма 오면.'}],
+li:[{d:[['A','주말에 뭐 해요?'],['B','날씨가 좋으면 한강에 갈 거예요. 비가 오면 집에서 쉴 거예요.']],q:'Что сделает B, если пойдёт дождь?',o:['отдохнёт дома','пойдёт на реку Хан','пойдёт в кино','пойдёт в спортзал'],e:'비가 오면 집에서 쉴 거예요.'},
+{d:[['A','이 책 다 읽으면 저한테 빌려줄 수 있어요?'],['B','네, 다 읽으면 빌려줄게요.']],q:'Когда B даст книгу?',o:['когда дочитает','завтра','после экзамена','не даст'],e:'다 읽으면 = когда дочитаю.'},
+{d:[['A','이 근처에 지하철역이 있어요?'],['B','네, 쭉 가서 왼쪽으로 가면 돼요.']],q:'Как дойти до метро?',o:['прямо, потом налево','прямо, потом направо','назад','на автобусе'],e:'쭉 가서 왼쪽으로 가면 돼요.'}],
+wr:{tr:[['Если будет время, позвоню.',['시간이 있으면 전화할게요','시간이 나면 전화할게요','시간이 있으면 연락할게요','시간이 나면 연락할게요']],['Если холодно, наденьте пальто.',['추우면 코트를 입으세요','추우면 코트 입으세요']],['Если не знаешь, спроси учителя.',['모르면 선생님께 물어보세요','모르면 선생님한테 물어보세요','모르면 선생님께 질문하세요']]],need:'면',needL:'-(으)면',free:'Что будешь делать, когда вернёшься в Сеул? 4 предложения с -(으)면 (например: 서울에 도착하면…).',freeRe:'면',freeMin:3}},
+
+{id:'t5',ep:5,les:'Урок 5',day:'14 дек',ko:'-(으)ㄴ데/는데',ru:'«…, а / …, и вот / …, но»',
+hero:['비가 {오는데} 우산 있어요?','Дождь идёт, у тебя есть зонт?'],
+intro:'Связка, которую корейцы ставят постоянно: сначала фон, потом главное — вопрос, просьба или неожиданность. Ещё она значит мягкое «но». Самая хитрая тема — дай ей целый день.',
+where:['Вежливо начать просьбу к незнакомцу','Сказать «интересно, но трудно»','Рассказать: «пошёл, а там закрыто»'],
+words:[['혹시','случайно, не… ли','혹시 한국 사람이에요?','Вы случайно не кореец?'],['실례지만','простите, но…','실례지만 화장실이 어디예요?','Простите, где туалет?'],['근데','а, кстати (разговорное 그런데)','근데 오늘 뭐 해요?','А что делаешь сегодня?'],['사실','на самом деле','사실 저도 잘 몰라요.','На самом деле я тоже не знаю.'],['길을 잃다','заблудиться','길을 잃었는데 좀 도와주세요.','Я заблудился, помогите.'],['충전하다','заряжать','휴대폰을 충전하고 싶어요.','Хочу зарядить телефон.'],['배터리','батарея, заряд','배터리가 없어요.','Телефон сел.'],['비밀번호','пароль','와이파이 비밀번호가 뭐예요?','Какой пароль от вай-фая?'],['줄을 서다','стоять в очереди','가게 앞에서 줄을 섰어요.','Стоял в очереди у магазина.'],['품절','распродано, нет в наличии','그 신발은 품절이에요.','Эта обувь распродана.']],
+th:{f:'фон-<b>는데 / (으)ㄴ데</b> + вопрос · просьба · продолжение',
+head:['Что','Настоящее','Прошедшее'],
+rows:[['глагол','-는데: 가는데 · 먹는데','-았/었는데: 갔는데 · 먹었는데'],['있다 · 없다 (и 맛있다, 재미있다)','-는데: 있는데 · 맛있는데','있었는데'],['прилагательное на гласную','-ㄴ데: 예쁜데 · 큰데','예뻤는데'],['прилагательное на согласную','-은데: 좋은데 · 작은데','좋았는데'],['существительное + 이다','-인데: 학생인데','학생이었는데']],
+rules:['Фон → просьба или вопрос: 배고픈데 밥 먹을까요?','Контраст «а / но»: 저는 학생인데 동생은 회사원이에요.','«Пошёл, а там…»: 가게에 갔는데 문을 닫았어요.','В конце фразы -는데요 звучит мягко и недосказанно: намёк или вежливое возражение.'],
+traps:[['좋는데','좋은데','좋다 — прилагательное → -은데.'],['맛있은데','맛있는데','있다/없다 всегда берут -는데.'],['살은데 / 길은데','사는데 · 긴데','ㄹ выпадает: 살다 → 사는데, 길다 → 긴데.']]},
+scenes:[{kind:'дорама',src:'«Любовь со звезды» · 별에서 온 그대 (SBS, 2014), 10 серия. Чхон Сон-и (Чон Джи-хён)',ko:'눈 오는 날에는 치킨에 맥주{인데}…',ru:'В снежный день ведь положено курочку с пивом…',bd:'맥주 + 이다 → 맥주<b>인데</b>: фон-намёк, фраза недоговорена. Эта реплика сделала 치맥 модным в Китае.',vid:'xs2o8pkwARc',q:'별에서 온 그대 10회 치맥 눈 오는 날'},
+{kind:'частая реплика',src:'Когда зовут поесть',ko:'{배고픈데} 뭐 먹을래?',ru:'Я голодный — может, поедим чего?',bd:'배고프다 (прилагательное) → 배고<b>픈데</b>. Сначала фон, потом предложение.',q:'드라마 배고픈데 뭐 먹을래'},
+{kind:'частая реплика',src:'Вежливое возражение',ko:'그게 아{닌데요}…',ru:'Так ведь это не так…',bd:'아니다 → 아<b>닌데요</b>: мягкое «но это не так», без прямого спора.',q:'드라마 그게 아닌데요'}],
+yg:['배고픈데','있는데요','잘 모르겠는데'],
+mc:[{q:'날씨가 ___ 산책할까요?',o:['좋은데','좋는데','좋인데','좋았은데'],e:'좋다 — прилагательное на согласную → 좋은데.'},
+{q:'지금 비가 ___ 우산 있어요?',o:['오는데','온데','오은데','와는데'],e:'오다 — глагол → 오는데.'},
+{q:'이 식당은 ___ 좀 비싸요.',o:['맛있는데','맛있은데','맛있인데','맛인데'],e:'맛있다 → всегда -는데.'},
+{q:'저는 ___ 동생은 회사원이에요.',o:['학생인데','학생는데','학생은데','학생이는데'],e:'Существительное + 이다 → 인데.'},
+{q:'어제 가게에 ___ 문을 닫았어요.',o:['갔는데','갔은데','간는데','가는데서'],e:'Прошедшее: -았/었는데.'},
+{q:'Самая естественная просьба к прохожему:',o:['실례지만 길을 잃었는데 좀 도와주세요.','길을 잃어서 좀 도와주세요.','길을 잃으면 도와주세요.','길을 잃으러 도와주세요.'],e:'После -아서 просить нельзя, а после -는데 можно.'}],
+li:[{d:[['A','혹시 와이파이 비밀번호 알아요?'],['B','네, 카운터 옆에 있는데 같이 가 볼까요?']],q:'Где написан пароль?',o:['рядом со стойкой','на столе','у B в телефоне','пароля нет'],e:'카운터 옆에 있는데…'},
+{d:[['A','어제 그 식당에 갔어요?'],['B','네, 갔는데 사람이 너무 많아서 못 먹었어요.']],q:'Почему B не поел?',o:['слишком много людей','было закрыто','было дорого','не было денег'],e:'사람이 너무 많아서 못 먹었어요.'},
+{d:[['A','이 운동화 260 사이즈 있어요?'],['B','죄송한데 그 사이즈는 품절이에요. 250은 있는데 신어 보시겠어요?']],q:'Что предлагает продавец?',o:['примерить 250-й размер','подождать неделю','другой цвет','скидку'],e:'250은 있는데 신어 보시겠어요?'}],
+wr:{tr:[['Я голоден, пойдём поедим?',['배고픈데 밥 먹으러 갈까요','배고픈데 밥 먹으러 가요','배고픈데 같이 밥 먹을까요','배고픈데 밥 먹을까요']],['Вчера пошёл в магазин, а он был закрыт.',['어제 가게에 갔는데 문을 닫았어요','어제 가게에 갔는데 문이 닫혀 있었어요']],['Корейский интересный, но трудный.',['한국어는 재미있는데 어려워요','한국어는 재미있는데 좀 어려워요']]],need:'데',needL:'-는데 / -(으)ㄴ데',free:'Напиши 3 ситуации в Сеуле по схеме «фон-는데 + просьба или вопрос».',freeRe:'데',freeMin:3}},
+
+{id:'t6',ep:6,les:'Уроки 6–7',day:'15 дек',ko:'-아/어 보다',ru:'① попробовать · ② уже пробовал, бывал',
+hero:['이 옷 한번 {입어 보세요}.','Примерьте эту одежду.'],
+intro:'Два значения. Первое — «попробовать сделать»: примерить, попробовать еду, сходить. Второе, в прошедшем времени, — опыт: «я уже пробовал, бывал».',
+where:['Примерить одежду в магазине','Посоветовать: «сходи, попробуй!»','Small talk: «ты был на Чеджу?»'],
+words:[['어울리다','идти, подходить (об одежде)','이 색이 잘 어울려요.','Этот цвет тебе идёт.'],['탈의실','примерочная','탈의실이 어디예요?','Где примерочная?'],['사이즈','размер','다른 사이즈 있어요?','Есть другой размер?'],['맛보다','пробовать на вкус','한번 맛보세요.','Попробуйте на вкус.'],['직접','самому, лично','직접 만들어 봤어요.','Попробовал сделать сам.'],['경험','опыт','좋은 경험이었어요.','Это был хороший опыт.'],['체험','попробовать на себе, мастер-класс','경복궁에서 한복 체험을 했어요.','В Кёнбоккуне попробовал ханбок.'],['도전하다','бросить себе вызов','매운 라면에 도전해 봤어요.','Попробовал острый рамён.'],['기회','шанс, возможность','기회가 있으면 꼭 가 보세요.','Будет шанс — обязательно сходите.'],['찜질방','корейская баня-сауна','찜질방에 가 봤어요?','Ты был в чимчильбане?']],
+th:{f:'основа + <b>-아/어 보다</b>',
+head:['Форма','Смысл','Пример'],
+rows:[['-아/어 보세요','попробуйте','이거 먹어 보세요'],['-아/어 볼게요','попробую','제가 해 볼게요'],['-아/어 볼까요?','попробуем?','같이 가 볼까요?'],['-아/어 봤어요','пробовал, бывал (опыт)','제주도에 가 봤어요'],['안 -아/어 봤어요','ещё не пробовал','아직 안 먹어 봤어요'],['-아/어 봐도 돼요?','можно попробовать?','입어 봐도 돼요?']],
+rules:['Строим как -아/어 주다: 가다 → 가 보다, 먹다 → 먹어 보다, 하다 → 해 보다.','Здесь 보다 значит не «смотреть», а «попробовать».','Опыт: 가 봤어요 = «я там бывал». А 갔어요 — просто «ходил» (факт в прошлом).','Примерить: одежду 입어 보다, обувь 신어 보다, шапку 써 보다, кольцо 껴 보다.'],
+traps:[['먹었어 봤어요','먹어 봤어요','Время ставим только на 보다.'],['제주도에 갔어요 (= «бывал»)','제주도에 가 봤어요','«Бывал, есть опыт» — это 가 봤어요. 갔어요 — просто «ходил» когда-то.'],['신발을 입어 봐요','신발을 신어 봐요','Обувь — 신다, не 입다.']]},
+scenes:[{kind:'дорама',src:'«Кофейный принц» · 커피프린스 1호점 (MBC, 2007), 10 серия. Хан Гёль (Гон Ю), та же сцена признания',ko:'{가보자}. 갈 데까지.',ru:'Давай попробуем. Пойдём до конца.',bd:'가다 → <b>가 보다</b> → 가 보자 (разговорное «давай»). Буквально «давай попробуем пойти».',vid:'UcceEnaBc7g',sh:1,q:'커피프린스 1호점 10회 갈 데까지 가보자'},
+{kind:'дорама',src:'«Любовь со звезды» · 별에서 온 그대 (SBS, 2014). Монолог То Мин-джуна (Ким Су-хён)',ko:'한번도 남들과 같은 일상을 {살아보지} 못해서.',ru:'Потому что я ни разу не смог пожить обычной жизнью, как все.',bd:'살다 → <b>살아 보다</b> → 살아 보지 못해서: «не довелось попробовать пожить».',q:'별에서 온 그대 도민준 독백 살아보지 못해서'},
+{kind:'частая реплика',src:'Свидание в любой ромкоме',ko:'이거 {먹어 봐}.',ru:'Попробуй вот это.',bd:'먹다 → <b>먹어 보다</b> → 먹어 봐 (разговорное «попробуй»).',q:'드라마 이거 먹어 봐 장면'}],
+yg:['먹어 봤어요','가 보세요','해 볼게요'],
+mc:[{q:'이 김치 한번 ___ 보세요.',o:['먹어','먹고','먹으러','먹아'],e:'먹다 → 먹어 보세요.'},
+{q:'제주도에 ___ 봤어요?',o:['가','갔어','가서','가고'],e:'가다 → 가 봤어요 (время только на 보다).'},
+{q:'Примерить брюки: 이 바지 좀 ___ 봐도 돼요?',o:['입어','신어','써','껴'],e:'Одежда — 입다. 신다 — обувь, 쓰다 — шапка, 끼다 — кольцо.'},
+{q:'A: 찜질방에 가 봤어요?  B: 아니요, 아직 ___.',o:['안 가 봤어요','가 봤어요','안 가요','못 갈 거예요'],e:'Нет опыта → 아직 안 가 봤어요.'},
+{q:'Пробовал петь корейскую песню: 한국 노래를 ___ 봤어요.',o:['불러','부르어','부러','불어'],e:'부르다 → 불러 (как 불러요).'},
+{q:'Где значение «опыт»?',o:['저는 한복을 입어 봤어요.','한복을 입어 보세요.','한복을 입어 볼까요?','한복을 입어 볼게요.'],e:'Опыт — прошедшее время: 입어 봤어요.'}],
+li:[{d:[['A','이 신발 신어 봐도 돼요?'],['B','네, 신어 보세요. 사이즈가 어떻게 되세요?'],['A','270이요.']],q:'Что хочет сделать A?',o:['примерить обувь','вернуть обувь','купить шапку','поменять цвет'],e:'신어 봐도 돼요? = можно примерить?'},
+{d:[['A','떡볶이 먹어 봤어요?'],['B','네, 먹어 봤어요. 그런데 너무 매웠어요.']],q:'Каким был ттокпокки?',o:['очень острым','сладким','холодным','невкусным'],e:'너무 매웠어요 = было очень остро.'},
+{d:[['A','한강에서 자전거를 타 봤어요?'],['B','아니요, 아직 안 타 봤어요. 다음 주에 한번 타 볼게요.']],q:'Что B сделает на следующей неделе?',o:['попробует покататься на велосипеде','пойдёт в баню','поедет домой','будет учиться'],e:'다음 주에 한번 타 볼게요.'}],
+wr:{tr:[['Попробуйте это (поесть).',['이거 먹어 보세요','이것 좀 먹어 보세요','이거 한번 먹어 보세요']],['Я бывал на Чеджу.',['제주도에 가 봤어요','저는 제주도에 가 봤어요']],['Я ещё ни разу не был в 찜질방.',['아직 찜질방에 안 가 봤어요','찜질방에 아직 안 가 봤어요','아직 찜질방에 못 가 봤어요']]],need:'봐|봤|보세|볼',needL:'-아/어 보다',free:'4 предложения: что ты уже попробовал в Корее и что хочешь попробовать (-아/어 보고 싶어요).',freeRe:'봤|보고 싶|볼게|봐요|보세요',freeMin:3}},
+
+{id:'t7',ep:7,les:'Урок 8',day:'16 дек',ko:'-아/어도 되다',ru:'можно? · разрешение',
+hero:['여기 {앉아도 돼요}?','Можно здесь сесть?'],
+intro:'Спросить разрешение — «можно?» — и ответить «можно» или «нельзя». В общежитии, на уроке, в кафе это нужно постоянно.',
+where:['В кафе: «можно здесь сесть / зарядить телефон?»','На уроке: «можно выйти?»','С новым другом: «можно на ты?» (반말해도 돼요?)'],
+words:[['허락','разрешение','부모님 허락을 받았어요.','Получил разрешение родителей.'],['금지','запрет','여기는 주차 금지예요.','Здесь парковка запрещена.'],['만지다','трогать','이거 만져 봐도 돼요?','Можно потрогать?'],['떠들다','шуметь, болтать громко','도서관에서 떠들면 안 돼요.','В библиотеке шуметь нельзя.'],['주차하다','парковаться','여기에 주차해도 돼요?','Здесь можно парковаться?'],['콘센트','розетка','여기 콘센트 써도 돼요?','Можно воспользоваться розеткой?'],['반말','речь «на ты»','우리 반말할까요?','Перейдём на ты?'],['편하게','свободно, как удобно','편하게 말씀하세요.','Говорите свободно.'],['규칙','правило','기숙사 규칙이 많아요.','В общежитии много правил.'],['기숙사','общежитие','기숙사에서 살아요.','Живу в общежитии.']],
+th:{f:'основа + <b>-아/어도 되다</b> · нельзя: <b>-(으)면 안 되다</b>',
+head:['Что','Как','Пример'],
+rows:[['Вопрос «можно?»','-아/어도 돼요?','앉아도 돼요?'],['Ответ «можно»','네, -아/어도 돼요','네, 앉아도 돼요'],['Ответ «нельзя»','아니요, -(으)면 안 돼요','아니요, 앉으면 안 돼요'],['Мягче','-아/어도 괜찮아요?','창문 열어도 괜찮아요?']],
+rules:['-아/어도 строим как -아/어요: 앉다 → 앉아도, 먹다 → 먹어도, 하다 → 해도.','«Нельзя» — НЕ -아/어도 안 돼요, а -(으)면 안 돼요 (урок 4 + 안 돼요).','Пишется 돼요 (되어요 → 돼요), не «되요».','Без 되다 форма -아/어도 значит «даже если»: 비가 와도 가요 = пойду, даже если дождь.'],
+traps:[['먹어도 안 돼요','먹으면 안 돼요','Запрет — через -(으)면 안 돼요.'],['먹어도 되요','먹어도 돼요','되 + 어 = 돼.'],['듣어도 돼요?','들어도 돼요?','듣다 — ㄷ-неправильный.']]},
+scenes:[{kind:'дорама',src:'«Необычный адвокат У Ён У» · 이상한 변호사 우영우 (ENA, 2022). У Ён У (Пак Ын-бин)',ko:'제 이름은 똑바로 {읽어도} 거꾸로 {읽어도} 우영우입니다.',ru:'Моё имя хоть прямо читай, хоть задом наперёд — У Ён У.',bd:'읽다 → 읽<b>어도</b> = «даже если читать». Та же форма -아/어도, только без 되다.',vid:'ePWlvJhL1E0',sh:1,q:'우영우 똑바로 읽어도 거꾸로 읽어도'},
+{kind:'частая реплика',src:'Сцена сближения в дорамах',ko:'{반말해도 돼요}?',ru:'Можно на ты?',bd:'반말하다 → 반말<b>해도 돼요</b>? Классический момент, когда герои становятся ближе.',q:'드라마 반말해도 돼요 장면'},
+{kind:'частая реплика',src:'Утешение в дорамах',ko:'{울어도 돼}.',ru:'Можно поплакать.',bd:'울다 → 울<b>어도 돼</b> (разговорная форма без 요).',q:'드라마 울어도 돼 명장면'}],
+yg:['해도 돼요','먹어도 돼요','앉아도 돼요'],
+mc:[{q:'여기 ___ 돼요?',o:['앉아도','앉어도','앉으면','앉아서'],e:'앉다 (ㅏ) → 앉아도 돼요.'},
+{q:'아니요, 여기에서 사진을 ___ 안 돼요.',o:['찍으면','찍어도','찍고','찍으러'],e:'Нельзя = -(으)면 안 돼요.'},
+{q:'선배님, 반말 ___ 돼요?',o:['해도','하도','해서','하면'],e:'하다 → 해도 돼요.'},
+{q:'Правильное написание:',o:['먹어도 돼요.','먹어도 되요.','먹어도 됬어요.','먹어도 돼어요.'],e:'되어요 → 돼요.'},
+{q:'휴대폰을 ___ 돼요? (зарядить)',o:['충전해도','충전하도','충전해서','충전하러'],e:'충전하다 → 충전해도.'},
+{q:'음악을 ___ 돼요?',o:['들어도','듣어도','들도','들으도'],e:'듣다 → 들어도.'}],
+li:[{d:[['A','선생님, 화장실에 가도 돼요?'],['B','네, 다녀오세요.']],q:'Что разрешили?',o:['выйти в туалет','уйти домой','открыть окно','позвонить'],e:'화장실에 가도 돼요? — 네.'},
+{d:[['A','여기에 주차해도 돼요?'],['B','아니요, 여기는 주차 금지예요. 저쪽에 주차하면 돼요.']],q:'Где можно парковаться?',o:['вон там','здесь','нигде','у входа'],e:'저쪽에 주차하면 돼요 = можно вон там.'},
+{d:[['A','기숙사에서 요리해도 돼요?'],['B','방에서는 요리하면 안 돼요. 1층 주방에서 해도 돼요.']],q:'Где можно готовить?',o:['на кухне на 1 этаже','в комнате','на крыше','нигде'],e:'1층 주방에서 해도 돼요. 주방 = кухня.'}],
+wr:{tr:[['Можно открыть окно?',['창문을 열어도 돼요','창문 열어도 돼요','창문을 열어도 괜찮아요']],['Здесь нельзя курить.',['여기에서 담배를 피우면 안 돼요','여기서 담배를 피우면 안 돼요','여기에서 담배 피우면 안 돼요']],['Можно перейти на ты?',['반말해도 돼요','우리 반말해도 돼요']]],need:'도 돼|면 안 돼|도 괜찮',needL:'-아/어도 돼요 / -(으)면 안 돼요',free:'Напиши 4 правила своего общежития или класса: что можно и что нельзя.',freeRe:'도 돼|면 안 돼|도 괜찮',freeMin:3}},
+
+{id:'t8',ep:8,les:'Уроки 9–10',day:'17 дек',ko:'(이)나 · -거나',ru:'«или» · и (이)나 = «аж, целых»',
+hero:['커피{나} 차 마실래요?','Будешь кофе или чай?'],
+intro:'«Или»: между существительными ставим (이)나, между глаголами — -거나. Есть и бонус: (이)나 после числа значит «аж, целых».',
+where:['Выбрать в кафе: «кофе или чай»','Рассказать о выходных: «смотрю фильм или сплю»','Пожаловаться: «ждал аж час!»'],
+words:[['평일','будни','평일에는 수업이 있어요.','По будням у меня уроки.'],['쉬는 날','выходной день','쉬는 날에 뭐 해요?','Что делаешь в выходной?'],['집안일','домашние дела','주말에 집안일을 해요.','В выходные делаю дела по дому.'],['빨래하다','стирать','일요일에 빨래해요.','В воскресенье стираю.'],['낮잠을 자다','спать днём','피곤해서 낮잠을 잤어요.','Устал и поспал днём.'],['배달시키다','заказать доставку','치킨을 배달시켰어요.','Заказал доставку курицы.'],['시키다','заказывать (еду)','뭐 시킬까요?','Что закажем?'],['정도','примерно','한 시간 정도 걸려요.','Займёт примерно час.'],['쯤','около (о времени, числе)','세 시쯤 만나요.','Встретимся около трёх.'],['아무거나','что угодно','아무거나 괜찮아요.','Мне всё равно, любое.']],
+th:{f:'сущ. + <b>(이)나</b> + сущ. · глагол-<b>거나</b> + глагол',
+head:['Что соединяем','Форма','Пример'],
+rows:[['сущ. на гласную','-나','커피나 차'],['сущ. на согласную','-이나','밥이나 빵'],['глаголы','-거나 (одна форма для всех)','보거나 · 먹거나 · 쉬거나'],['число + (이)나','«аж, целых»','세 시간이나 · 열 번이나'],['между предложениями','아니면','커피 마실래요? 아니면 차?']],
+rules:['Частицу (를, 이/가) ставим один раз — после последнего слова: 커피나 차를 마셔요.','Время ставим только в конце: 쉬거나 공부<b>했어요</b>.','(이)나 после числа = «много»; «примерно» — это 정도 или 쯤.','Ещё один вариант: «что угодно» = 아무거나.'],
+traps:[['영화를 보나 자요','영화를 보거나 자요','С глаголами — -거나, а не -나.'],['밥나 빵','밥이나 빵','После согласной -이나.'],['쉬었거나 공부했어요','쉬거나 공부했어요','Прошедшее время только в конце.']]},
+scenes:[{kind:'дорама',src:'«Кофейный принц» · 커피프린스 1호점 (MBC, 2007), 10 серия. Хан Гёль (Гон Ю), та же сцена признания',ko:'니가 {남자건}, {외계인이건} 이제 상관 안 해.',ru:'Мужчина ты или инопланетянин — мне теперь всё равно.',bd:'-건 — короткая форма от -거나: 남자거나 외계인이거나 = «будь ты X или Y». Узнаёшь её — понимаешь всю фразу.',vid:'UcceEnaBc7g',sh:1,q:'커피프린스 너 좋아해 남자건 외계인이건'},
+{kind:'дорама',src:'«Любовь со звезды» · 별에서 온 그대 (SBS, 2014), 10 серия. Чхон Сон-и',ko:'{아니면} 막창에 소주라든가.',ru:'Или, например, макчхан с соджу.',bd:'<b>아니면</b> = «или же» между фразами. Продолжение той самой реплики про 치맥.',vid:'xs2o8pkwARc',q:'별에서 온 그대 10회 치맥 막창에 소주'},
+{kind:'частая реплика',src:'Свидание: «что будешь есть?»',ko:'뭐 먹을래? — {아무거나}.',ru:'Что будешь? — Что угодно.',bd:'아무거나 = «что угодно» (внутри то же -거나).',q:'드라마 뭐 먹을래 아무거나'}],
+yg:['아무거나','커피나','하거나'],
+mc:[{q:'아침에 빵___ 밥을 먹어요.',o:['이나','나','거나','이거나'],e:'빵 кончается на согласную ㅇ → 빵이나.'},
+{q:'주스___ 우유를 주세요.',o:['나','이나','거나','하고나'],e:'주스 на гласную → 주스나.'},
+{q:'주말에 영화를 ___ 친구를 만나요.',o:['보거나','보나','봐거나','보이나'],e:'Между глаголами — -거나.'},
+{q:'«Аж час»: 버스를 한 시간___ 기다렸어요.',o:['이나','나','쯤','거나'],e:'시간 на согласную → 이나 = аж. 쯤 = около.'},
+{q:'A: 뭐 먹을래요?  B: ___ 괜찮아요.',o:['아무거나','아무나','무엇이나','뭐거나'],e:'Что угодно = 아무거나. 아무나 = кто угодно.'},
+{q:'피곤하면 낮잠을 ___ 쉬어요.',o:['자거나','자나','잤거나','자이나'],e:'Глагол + -거나, время не ставим.'}],
+li:[{d:[['A','쉬는 날에 보통 뭐 해요?'],['B','집에서 빨래하거나 청소해요. 가끔 친구를 만나요.']],q:'Что B обычно делает в выходной?',o:['стирает или убирает','работает','учится в библиотеке','ездит в Пусан'],e:'빨래하거나 청소해요.'},
+{d:[['A','오늘 저녁에 뭐 먹을까요?'],['B','치킨이나 피자 어때요? 배달시켜요.']],q:'Как они поужинают?',o:['закажут доставку','пойдут в ресторан','приготовят сами','не будут есть'],e:'배달시켜요 = закажем доставку.'},
+{d:[['A','어제 왜 늦었어요?'],['B','지하철을 30분이나 기다렸어요. 사람이 정말 많았어요.']],q:'Сколько B ждал метро?',o:['аж 30 минут','около 3 минут','час','13 минут'],e:'30분이나 = аж 30 минут.'}],
+wr:{tr:[['Утром пью кофе или чай.',['아침에 커피나 차를 마셔요']],['В выходные смотрю фильм или сплю.',['주말에 영화를 보거나 자요','주말에는 영화를 보거나 자요']],['Я ждал друга аж два часа.',['친구를 두 시간이나 기다렸어요']]],need:'나',needL:'(이)나 / -거나',free:'Опиши свой обычный выходной в Сеуле: 4 предложения с (이)나 и -거나.',freeRe:'거나|이나|[가-힣]나\\s',freeMin:3}},
+
+{id:'t9',ep:9,les:'Урок 11',day:'18 дек',ko:'-지요? (-죠?)',ru:'«…, да? / ведь…?»',
+hero:['오늘 날씨 {춥지요}?','Сегодня холодно, да?'],
+intro:'-지요? ставим, когда ждём согласия: «ведь…, правда?». В разговоре сокращается до -죠. Это главная фраза small talk с одногруппниками и продавцами.',
+where:['Начать разговор: 오늘 춥죠?','Уточнить то, что уже знаешь: 내일 시험이지요?','Ответить: 그렇죠! / 물론이죠!'],
+words:[['당연하다','естественно, само собой','당연하죠!','Само собой!'],['물론','конечно','물론이죠.','Конечно.'],['역시','как и ожидалось','역시 한국 치킨이 최고예요.','Корейская курица, как всегда, лучшая.'],['쌀쌀하다','прохладно, зябко','아침에는 좀 쌀쌀해요.','Утром прохладно.'],['날씨가 풀리다','потеплеть','오늘은 날씨가 좀 풀렸어요.','Сегодня потеплело.'],['첫눈','первый снег','어제 첫눈이 왔어요.','Вчера выпал первый снег.'],['연말','конец года','연말에는 모임이 많아요.','В конце года много встреч.'],['새해','Новый год','새해 복 많이 받으세요!','С Новым годом! (досл. «получите много счастья»)'],['덕분에','благодаря (вам)','덕분에 잘 지내요.','Благодаря вам у меня всё хорошо.'],['기억나다','вспоминаться, помниться','제 이름 기억나요?','Помнишь, как меня зовут?']],
+th:{f:'основа + <b>-지요?</b> (в речи <b>-죠?</b>)',
+head:['Что','Форма','Пример'],
+rows:[['настоящее','-지요?','좋지요? · 맛있죠?'],['прошедшее','-았/었지요?','왔지요? · 먹었죠?'],['существительное','(이)지요?','학생이지요? · 의사죠?'],['вежливо о старшем','-(으)시지요?','선생님이시죠?'],['разговорное «на ты»','-지?','한국은 처음이지?']],
+rules:['Одна форма для всех основ, ㄹ не выпадает: 멀지요, 살지요.','С вопросом ↗ — «ведь так?». Без вопроса ↘ — мягкое «ведь…»: 이 집 음식이 맛있죠.','Ответ: 네, 맞아요 / 그렇죠 / 물론이죠.','Если правда не знаешь ответа — спрашивай -아/어요?, а не -지요?.'],
+traps:[['좋지어요','좋지요 / 좋죠','Окончание просто -지요.'],['(не знаю, занят ли) 바쁘죠?','바빠요?','-지요? — когда ждёшь «да».'],['오지었어요?','왔지요?','Время перед 지요: 왔 + 지요.']]},
+scenes:[{kind:'дорама',src:'«Токкэби» · 도깨비 (tvN, 2016), 2 серия. Ынтак (Ким Го-ын)',ko:'함께 걸어서 {영광이죠}?',ru:'Вам ведь за честь пройтись со мной?',bd:'영광이다 (честь) → 영광<b>이죠</b>? = «ведь честь, да?». Здесь же 걸어서 из урока 2.',q:'도깨비 2회 레드카펫 함께 걸어서 영광이죠'},
+{kind:'реалити-шоу',src:'Шоу MBC every1 · 어서 와~ 한국은 처음이지? — иностранцы впервые путешествуют по Корее',ko:'어서 와~ 한국은 {처음이지}?',ru:'Добро пожаловать! В Корее ведь впервые?',bd:'처음이다 → 처음<b>이지</b>? (разговорное -지 = -지요 без 요).',url:'https://www.youtube.com/@hello1stkorea',q:'어서와 한국은 처음이지'},
+{kind:'дорама',src:'«Кофейный принц» · 커피프린스 1호점 (MBC, 2007), 12 серия. Хан Гёль',ko:'너 {선수지}!',ru:'Да ты ведь профи (в любви)!',bd:'선수 + 이다 → 선수<b>지</b>! Без вопроса -지 = «ведь, же».',vid:'aF2i8_yFdlM',q:'커피프린스 12회 너 선수지'}],
+yg:['그렇죠','맞죠','좋죠'],
+mc:[{q:'오늘 날씨가 정말 ___?',o:['춥지요','춥어요지','추워지요','춥이죠'],e:'춥다 → 춥지요. 추워지다 — «становиться холоднее».'},
+{q:'어제 첫눈이 ___?',o:['왔지요','오지었어요','왔어지요','오았지요'],e:'Прошедшее: 왔 + 지요.'},
+{q:'Он ведь кореец?',o:['한국 사람이지요?','한국 사람지요?','한국 사람이어지요?','한국 사람이죠요?'],e:'Сущ. на согласную → 이지요.'},
+{q:'Ты НЕ знаешь, занят ли друг. Как спросить?',o:['오늘 바빠요?','오늘 바쁘지요?','오늘 바쁘죠?','오늘 바빴지요?'],e:'Не знаешь ответа → -아/어요?.'},
+{q:'A: 한국 음식 맛있지요?  B: ___',o:['네, 정말 맛있어요.','네, 맛있으러 가요.','아니요, 맛있어요.','맛있으면 먹어요.'],e:'Согласиться: 네, 정말 맛있어요.'},
+{q:'«Школа ведь далеко от дома?»: 학교가 집에서 ___?',o:['멀지요','머지요','멀으지요','멀어지요'],e:'ㄹ не выпадает перед 지: 멀지요.'}],
+li:[{d:[['A','요즘 날씨가 많이 쌀쌀하죠?'],['B','네, 맞아요. 그래서 오늘 코트를 입었어요.']],q:'Что сделал B?',o:['надел пальто','взял зонт','остался дома','купил шапку'],e:'코트를 입었어요.'},
+{d:[['A','안톤 씨, 한국은 처음이지요?'],['B','아니요, 두 번째예요. 작년에 처음 왔어요.']],q:'В который раз Антон в Корее?',o:['во второй','в первый','в третий','живёт там давно'],e:'두 번째예요 = второй раз.'},
+{d:[['A','내일 시험이지요? 공부 많이 했어요?'],['B','물론이죠! 어제 도서관에서 세 시간이나 공부했어요.']],q:'Сколько B занимался вчера?',o:['аж три часа','час','всю ночь','не занимался'],e:'세 시간이나 = аж три часа.'}],
+wr:{tr:[['Сегодня холодно, да?',['오늘 춥지요','오늘 춥죠','오늘 날씨가 춥지요','오늘 날씨가 춥죠']],['Ты ведь студент? (вежливо)',['학생이지요','학생이죠']],['Корейская еда вкусная, правда?',['한국 음식이 맛있지요','한국 음식이 맛있죠','한국 음식 맛있지요','한국 음식 맛있죠']]],need:'지요|죠|지',needL:'-지요 / -죠',free:'Мини-диалог small talk с одногруппником: 4–6 реплик с -지요/-죠 и ответами 네, 맞아요 / 그렇죠.',freeRe:'지요|죠',freeMin:3}}
+];
+
+const TEST=[['친구를 ___ 서울에 왔어요.',['만나러','만나요','만나면','만났는데'],1],['매일 학교까지 ___.',['걸어요','걷어요','걷요','걸요'],2],['창문을 ___.',['닫아요','닫어요','달러요','닫요'],2],['천천히 ___ 주세요.',['말해','말하고','말하면','말하러'],3],['문 좀 ___ 주세요.',['열어','열고','열면','여는데'],3],['날씨가 ___ 따뜻하게 입으세요.',['추우면','추워서','춥고','추웠는데'],4],['지금 비가 ___ 우산 좀 빌려 주세요.',['오는데','오러','올 거예요','와서'],5],['한국어는 ___ 어려워요.',['재미있는데','재미있어서','재미있은데','재미있으러'],5],['이 옷은 ___ 비싸요.',['예쁜데','예쁘은데','예쁘면','예쁘러'],5],['이 옷을 한번 ___ 보세요.',['입어','입고','입으면','입는'],6],['제주도에 ___ 봤어요?',['가','가고','가면','가는데'],6],['여기에서 사진을 ___ 돼요?',['찍어도','찍으면','찍고','찍는데'],7],['교실에서 음식을 ___ 안 돼요.',['먹으면','먹어도','먹고','먹는데'],7],['커피___ 차를 마셔요.',['나','이나','거나','이다'],8],['세 시간___ 기다렸어요.',['이나','나','거나','지요'],8],['주말에 영화를 ___ 친구를 만나요.',['보거나','봐서','보러','보는데'],8],['오늘 날씨가 ___?',['좋지요','좋고','좋러','좋아서'],9],['어제 비가 ___?',['왔지요','오지요','오러요','왔으러요'],9]];
+
+/* ============ СОСТОЯНИЕ ============ */
+const KEY='k2site-v1';
+let S={p:{},test:{},slow:false,w:{},days:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}
+S.w=S.w||{};S.days=S.days||{};S.test=S.test||{};S.p=S.p||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function P(id){if(!S.p[id])S.p[id]={};const p=S.p[id];p.mc=p.mc||{};p.li=p.li||{};p.wr=p.wr||{};p.step=p.step||0;return p}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function touchDay(){S.days[ymd(new Date())]=true}
+
+/* ============ УТИЛИТЫ ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\{(.+?)\}/g,'<b class="g">$1</b>');
+const plain=s=>String(s).replace(/[{}]/g,'');
+const norm=s=>String(s).replace(/[\s.,!?~…。"'«»]/g,'');
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function order(seed,n){let a=hash(seed)||1;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const idx=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+const I={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',next:'<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',chev:'<svg class="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>',menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'};
+const yt=s=>s.url?s.url:s.vid?'https://www.youtube.com/watch?v='+s.vid:'https://www.youtube.com/results?search_query='+encodeURIComponent(s.q);
+const ygl=q=>'https://youglish.com/pronounce/'+encodeURIComponent(q)+'/korean';
+const EMBED=/^https?:$/.test(location.protocol)&&!/claude|anthropic|localhost/.test(location.hostname);
+const ALLW=T.flatMap(t=>t.words.map(w=>({ko:w[0],ru:w[1],ex:w[2],exr:w[3],ep:t.ep})));
+
+/* ============ ОЗВУЧКА ============ */
+let TTS=null,curBtn=null,SAY=[];
+try{if(window.claude&&typeof claude.use==='function'){claude.use('tts').then(t=>{TTS=t}).catch(()=>{})}}catch(e){}
+function reg(lines){SAY.push(lines);return SAY.length-1}
+function setOn(btn,on){if(!btn)return;btn.classList.toggle('on',on);if(btn.classList.contains('play')||btn.classList.contains('bigplay'))btn.innerHTML=on?I.stop:I.play}
+function stopAll(){try{if(TTS)TTS.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}setOn(curBtn,false);curBtn=null}
+function say(lines,btn){
+  if(btn&&curBtn===btn){stopAll();return}
+  stopAll();curBtn=btn;setOn(btn,true);
+  const rate=S.slow?0.75:1;const done=()=>{if(curBtn===btn){setOn(btn,false);curBtn=null}};
+  if(TTS){TTS.speak(lines.map(l=>({text:l[1],voice:l[0]==='B'?'rounded':'airy',language:'ko',rate}))).then(done,done);return}
+  const ss=window.speechSynthesis;
+  if(!ss||typeof SpeechSynthesisUtterance==='undefined'){done();toast('Здесь нет озвучки. Текст есть на экране.');return}
+  const vs=ss.getVoices().filter(v=>/^ko/i.test(v.lang));
+  lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang='ko-KR';if(vs.length)u.voice=vs[l[0]==='B'&&vs.length>1?1:0];u.pitch=l[0]==='B'?1.3:1;u.rate=rate*.95;if(i===lines.length-1){u.onend=done;u.onerror=done}ss.speak(u)});
+}
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+const spk=text=>`<button class="spk" data-act="say" data-s="${reg([['A',text]])}" aria-label="Озвучить">${I.spk}</button>`;
+const screen=(tag,ko,ru,lines)=>`<div class="screen"><div class="tag">${esc(tag)}</div><button class="play" data-act="say" data-s="${reg(lines)}" aria-label="Озвучить фразу">${I.play}</button><div class="subs"><div class="s1">${fmt(ko)}</div><div class="s2">${esc(ru)}</div></div></div>`;
+
+/* ============ ПРОГРЕСС ============ */
+function steps(t){const c=[{g:0,k:'intro'},{g:1,k:'words'},{g:2,k:'formula'},{g:2,k:'rules'},{g:2,k:'traps'}];t.scenes.forEach((s,i)=>c.push({g:3,k:'scene',i}));if(EMBED)c.push({g:3,k:'live'});t.mc.forEach((q,i)=>c.push({g:4,k:'mc',i}));t.li.forEach((q,i)=>c.push({g:5,k:'li',i}));t.wr.tr.forEach((q,i)=>c.push({g:6,k:'tr',i}));c.push({g:6,k:'free'});c.push({g:7,k:'done'});return c}
+const GN=['Обзор','Слова','Теория','Видео','Практика','Аудирование','Письмо','Итог'];
+function pct(t){const p=S.p[t.id];if(!p)return 0;if(p.done)return 100;return Math.round((p.step||0)/(steps(t).length-1)*100)}
+function sc(t,b){const o=(S.p[t.id]||{})[b]||{};const k=Object.keys(o);return[k.filter(x=>o[x]===0).length,k.length]}
+function mistakes(){const out=[];T.forEach(t=>{const p=S.p[t.id];if(!p)return;['mc','li'].forEach(b=>Object.keys(p[b]||{}).forEach(i=>{if(p[b][i]!==0)out.push({t:t.id,b,i:+i})}))});Object.keys(S.test).forEach(i=>{if(S.test[i]!==0)out.push({t:'test',b:'test',i:+i})});return out}
+function curEp(){return T.find(t=>!(S.p[t.id]||{}).done)}
+function planEp(){const d=new Date();const base=new Date(2026,11,10);const n=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-base)/864e5);return n<0?T[0]:n<T.length?T[n]:null}
+function wl(ko){return S.w[ko]}
+
+/* ============ ВЕРХ И НИЗ ============ */
+function setTop(html){$('#topIn').innerHTML=html}
+const speedBtn=()=>`<button class="speed" data-act="slow" aria-pressed="${!!S.slow}" title="Скорость озвучки">${S.slow?'0.75×':'1×'}</button>`;
+function setTabs(name){$('#tabs').hidden=!name;document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+
+/* ============ СЕГОДНЯ ============ */
+function vToday(){
+  const t=curEp(),pl=planEp(),mis=mistakes().length,known=ALLW.filter(w=>wl(w.ko)===2).length;
+  const st=t?steps(t):null,p=t?P(t.id):null;
+  const left=t?Math.max(5,Math.round((st.length-1-p.step)/(st.length-1)*45)):0;
+  const dd=[];for(let i=0;i<10;i++){const d=new Date(2026,11,10+i);dd.push({d,t:T[i],k:ymd(d)})}
+  const today=ymd(new Date());
+  return `<div class="view"><div class="muted small" style="font-weight:700">${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</div><h1 class="hi">Привет, Дава</h1><div class="muted">Группа начинает 초급2 14 декабря. Цель — к первому уроку пройти всё, что они успеют без тебя.</div>
+  ${t?`<a class="hero" href="#l-${t.id}"><div class="ep">Эпизод ${t.ep} · ${esc(t.les)} · план на ${esc(t.day)}</div><div class="pat">${esc(t.ko)}</div><div class="ru">${esc(t.ru)}</div><div class="bar6"><i style="width:${pct(t)}%"></i></div><div class="small" style="opacity:.9;font-weight:700">${p.step?`Шаг ${p.step+1} из ${st.length} · осталось около ${left} мин`:`${st.length} шагов · около 45 минут`}</div><span class="go">${p.step?'Продолжить':'Начать урок'} ${I.next}</span></a>`:`<a class="hero" href="#test"><div class="ep">Все 9 эпизодов пройдены</div><div class="pat">Итоговый тест</div><div class="ru">18 вопросов по урокам 1–11</div><span class="go">Пройти тест ${I.next}</span></a>`}
+  ${t&&pl&&pl!==t?`<p class="note">По плану на сегодня эпизод ${pl.ep} (${esc(pl.ko)}). Не страшно: иди по порядку, план подстроится.</p>`:''}
+  <div class="tiles"><a class="tile" href="#review"><b style="color:${mis?'var(--red)':'inherit'}">${mis}</b><span>${mis?'ошибок на повтор':'ошибок нет'}</span></a><a class="tile" href="#words"><b>${known}<small style="font-size:14px;color:var(--mute)">/${ALLW.length}</small></b><span>слов знаю</span></a><a class="tile" href="#cheat"><b>9</b><span>формул в шпаргалке</span></a></div>
+  <div class="sec"><h2>План на 10 дней</h2><div class="days">${dd.map(x=>`<a class="day ${S.days[x.k]?'on':''} ${x.k===today?'now':''}" href="${x.t?'#l-'+x.t.id:'#test'}"><small>${x.d.toLocaleDateString('ru-RU',{weekday:'short'})}</small><b>${x.d.getDate()}</b><small>${x.t?'эп. '+x.t.ep:'тест'}</small><i></i></a>`).join('')}</div><p class="note">Зелёная точка — в этот день ты занимался. Красная рамка — сегодня.</p></div>
+  <div class="sec"><h2>Как устроен урок</h2><p class="muted" style="margin:0">Урок — это около 23 коротких шагов, по одному экрану на каждый. Внизу всегда кнопка «Далее». Прогресс сохраняется сам: закрыл — потом продолжишь с того же места.</p></div>
+  </div>`;
+}
+
+/* ============ УРОКИ ============ */
+function vLessons(){
+  return `<div class="view"><h1 class="hi">Эпизоды</h1><p class="muted" style="margin:0 0 14px">Уроки 1–11 учебника, по одному эпизоду в день.</p>${T.map(t=>{const p=S.p[t.id]||{},d=p.done,v=pct(t),[a,b]=sc(t,'mc'),[c,e]=sc(t,'li');return `<a class="ep-card" href="#l-${t.id}"><div class="ring ${d?'done':''}" style="--p:${v}"><b>${d?'✓':t.ep}</b></div><div><div class="pk">${esc(t.ko)}</div><div class="st">${esc(t.day)} · ${esc(t.les)} · ${d?`практика ${a}/${t.mc.length}, аудирование ${c}/${t.li.length}`:p.step?`шаг ${p.step+1} из ${steps(t).length}`:'не начат'}</div></div>${I.chev}</a>`}).join('')}
+  <a class="ep-card" href="#test"><div class="ring" style="--p:${Math.round(Object.keys(S.test).length/TEST.length*100)}"><b>★</b></div><div><div class="pk">Итоговый тест</div><div class="st">19 дек · 18 вопросов по всем темам</div></div>${I.chev}</a>
+  <div class="sec"><h2>Ответы для Claude</h2><p class="muted" style="margin:0 0 12px">Собирает ошибки и все твои тексты из «Письма» в одно сообщение. Скопируй и пришли в чат — я разберу.</p><button class="btn red wide" data-act="report">Скопировать ответы</button><div id="repBox"></div></div>
+  <div class="sec"><p class="note">Прогресс хранится в этом браузере и на другом устройстве не виден. <button class="btn" style="min-height:40px;margin-top:8px" data-act="wipe">Сбросить весь прогресс</button></p></div></div>`;
+}
+
+/* ============ ПЛЕЕР УРОКА ============ */
+function vPlayer(t){
+  const p=P(t.id),st=steps(t);if(p.step>=st.length)p.step=st.length-1;const s=st[p.step];
+  const groups=GN.map((n,g)=>{const idx=st.map((x,i)=>x.g===g?i:-1).filter(i=>i>=0);const doneN=idx.filter(i=>i<p.step||(i===p.step&&s.k==='done')).length;return{n,g,c:idx.length,f:doneN/idx.length,first:idx[0]}});
+  setTop(`<button class="ib" data-act="go" data-h="lessons" aria-label="Закрыть урок">${I.close}</button><div class="pbar">${groups.map(x=>`<span style="--n:${x.c}"><i style="width:${Math.round(x.f*100)}%"></i></span>`).join('')}</div>${speedBtn()}`);
+  const inG=st.filter(x=>x.g===s.g),pos=inG.indexOf(s)+1;
+  const label=`<div class="plabel"><span>Эпизод ${t.ep} · ${GN[s.g]}${inG.length>1?` · ${pos}/${inG.length}`:''}</span><button data-act="jumpmenu" data-t="${t.id}">Разделы</button></div>`;
+  let body='',nextLbl='Далее',nextOk=true;
+  const th=t.th;
+  if(s.k==='intro')body=`<div class="kicker">${esc(t.les)} · ${esc(t.day)}</div><div class="bigpat">${esc(t.ko)}</div><h2 class="cardh">${esc(t.ru)}</h2><p class="lead">${esc(t.intro)}</p>${screen('Ключевая фраза',t.hero[0],t.hero[1],[['A',plain(t.hero[0])]])}<h3 style="font-size:16px;margin:18px 0 0">Где пригодится</h3><div class="where">${t.where.map(w=>`<div>${esc(w)}</div>`).join('')}</div>`;
+  if(s.k==='words'){body=`<h2 class="cardh">Новые слова</h2><p class="muted" style="margin:0 0 12px">10 слов, которых нет в твоих карточках 1 уровня. Динамик озвучивает пример. Скрой перевод и проверь себя: нажми на строку, чтобы подсмотреть.</p><label class="tog"><input type="checkbox" data-act="hidetr" ${S.hideTr?'checked':''}> Скрыть перевод</label><div class="wlist ${S.hideTr?'hide':''}" id="wl">${t.words.map((w,i)=>`<div class="wrow" data-act="peek">${spk(w[2])}<div><div class="k">${esc(w[0])}</div><div class="r">${esc(w[1])}</div><div class="e"><span class="kk">${esc(w[2])}</span> — ${esc(w[3])}</div></div></div>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn" data-act="edvibe" data-t="${t.id}">Скопировать для Edvibe</button><a class="btn" href="#words" data-act="wset" data-ep="${t.ep}">Учить карточками</a></div><div id="repBox"></div>`}
+  if(s.k==='formula')body=`<h2 class="cardh">Как строится</h2><div class="formula">${th.f}</div><p class="cap">${esc(th.head[0])} → ${esc(th.head.slice(1).join(' · '))}</p><div class="frows">${th.rows.map(r=>`<div class="frow"><div class="fl">${esc(r[0])}</div><div class="fv">${esc(r.slice(1).join(' · '))}</div></div>`).join('')}</div>`;
+  if(s.k==='rules')body=`<h2 class="cardh">Правила простыми словами</h2><ol class="rules">${th.rules.map(r=>`<li>${r}</li>`).join('')}</ol>`;
+  if(s.k==='traps')body=`<h2 class="cardh">Ловушки</h2><p class="muted" style="margin:0 0 14px">Слева частая ошибка, справа как правильно.</p>${th.traps.map(x=>`<div class="trap"><div class="x">${esc(x[0])}</div><div class="v">${esc(x[1])}</div><div class="why">${esc(x[2])}</div></div>`).join('')}`;
+  if(s.k==='scene'){const c=t.scenes[s.i];const tag=c.src.split(/\. | \(| — /)[0];
+    body=`<h2 class="cardh">Сцена ${s.i+1} из ${t.scenes.length}</h2>${EMBED&&c.sh?`<div class="vid sh"><iframe src="https://www.youtube-nocookie.com/embed/${esc(c.vid)}${c.st?'?start='+c.st:''}" title="${esc(tag)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><div class="exl" style="margin-top:12px">${spk(plain(c.ko))}<div><div style="font-size:18px;font-weight:700">${fmt(c.ko)}</div><div class="muted">${esc(c.ru)}</div></div></div>`:screen(tag,c.ko,c.ru,[['A',plain(c.ko)]])}<span class="kind">${esc(c.kind)}${EMBED&&c.sh?' · видео: только эта сцена':c.vid?' · есть ролик':''}</span><span class="src">${esc(c.src)}</span><div class="bd">${c.bd}</div>${EMBED&&c.sh?'':`<a class="btn red wide" href="${yt(c)}" target="_blank" rel="noopener">${c.vid?'Смотреть сцену на YouTube':'Найти сцену на YouTube'}</a>`}${s.i===t.scenes.length-1&&!EMBED?`<h3 style="font-size:16px;margin:20px 0 6px">Живая речь</h3><p class="muted small" style="margin:0 0 10px">YouGlish включает реальные ролики с YouTube ровно на моменте, где звучит фраза.</p><div class="yg">${t.yg.map(y=>`<a href="${ygl(y)}" target="_blank" rel="noopener">${esc(y)}</a>`).join('')}</div>`:''}<p class="note">${c.vid?'Ссылка ведёт на сам ролик.':'Кнопка ищет сцену по названию и реплике: обычно нужный ролик первый.'}${EMBED?'':' Встроить плеер прямо сюда страница Claude не даёт.'}</p>`}
+  if(s.k==='live'){const q=t.yg[YGQ[t.id]||0];body=`<h2 class="cardh">Живая речь</h2><p class="muted" style="margin:0 0 12px">Настоящие отрывки из интервью айдолов, шоу, дорам и влогов. Каждый включается ровно на том моменте, где звучит фраза, с корейскими субтитрами. Листай кнопкой «Следующий».</p><div class="chips">${t.yg.map((y,k)=>`<button data-act="ygq" data-t="${t.id}" data-k="${k}" aria-pressed="${(YGQ[t.id]||0)===k}"><span class="kk">${esc(y)}</span></button>`).join('')}</div><div id="ygw" data-q="${esc(q)}"></div><div class="row" style="margin-top:10px"><button class="btn" data-act="ygprev">Предыдущий</button><button class="btn red" data-act="ygnext">Следующий</button><button class="btn" data-act="ygrep">Повторить</button></div><p class="note">Если плеер не загрузился: <a href="${ygl(q)}" target="_blank" rel="noopener">открыть в YouGlish</a>.</p>`}
+  if(s.k==='mc'||s.k==='li'){const q=t[s.k][s.i];const ch=p[s.k][s.i];const a=ch!==undefined;const ord=order(t.id+s.k+s.i,q.o.length);
+    const lst=s.k==='li'?`<div class="listen"><button class="bigplay" data-act="say" data-s="${reg(q.d)}" aria-label="Слушать диалог">${I.play}</button><div><div style="font-weight:800">Слушай диалог</div><div class="muted small">Можно 2 раза. Скорость — кнопка вверху.</div></div></div>${a?`<div class="dlg">${q.d.map(l=>`<div><b>${l[0]}</b><span>${esc(l[1])}</span></div>`).join('')}</div>`:''}`:'';
+    body=`${lst}<div class="qt">${esc(q.q)}</div><div class="opts">${ord.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===ch)c='no'}return `<button class="opt ${c}" data-act="pick" data-t="${t.id}" data-b="${s.k}" data-q="${s.i}" data-o="${oi}" ${a?'disabled':''}><span class="n">${k+1}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>${a?`<div class="fbk ${ch===0?'ok':'no'}"><b>${ch===0?'Верно!':'Не совсем'}</b>${esc(q.e)}</div>`:''}`;
+    if(!a)nextLbl='Пропустить'}
+  if(s.k==='tr'){const x=t.wr.tr[s.i];const v=p.wr['tr'+s.i]||'';
+    body=`<div class="kicker">Перевод ${s.i+1} из ${t.wr.tr.length}</div><div class="qt">${esc(x[0])}</div><textarea id="ta" data-in="wr" data-t="${t.id}" data-k="tr${s.i}" lang="ko" placeholder="한국어로 쓰세요…">${esc(v)}</textarea><div class="row" style="margin-top:10px"><button class="btn ink" data-act="chk" data-t="${t.id}" data-k="${s.i}">Проверить</button><button class="btn" data-act="model" data-t="${t.id}" data-k="${s.i}">Показать образец</button></div><div id="fb"></div>`}
+  if(s.k==='free'){const v=p.wr.free||'';
+    body=`<div class="kicker">Свой текст</div><div class="qt" style="font-family:Manrope,sans-serif;font-size:19px">${esc(t.wr.free)}</div><textarea id="ta" data-in="wr" data-t="${t.id}" data-k="free" lang="ko" style="min-height:180px" placeholder="한국어로 쓰세요…">${esc(v)}</textarea><div class="count" id="cnt"></div><p class="note">Счётчик ищет форму ${esc(t.wr.needL)}. Ошибки в словах и частицах проверю я: в конце урока будет кнопка «Скопировать для Claude».</p>`}
+  if(s.k==='done'){p.done=true;save();const [a,b]=sc(t,'mc'),[c,e]=sc(t,'li');const wn=['tr0','tr1','tr2','free'].filter(k=>(p.wr[k]||'').trim()).length;const mis=mistakes().filter(m=>m.t===t.id).length;const nx=T[T.indexOf(t)+1];
+    body=`<div class="bigpat" style="font-size:44px">잘했어요!</div><h2 class="cardh">Эпизод ${t.ep} пройден</h2><div class="score-big"><div><b>${a}/${t.mc.length}</b><span>практика</span></div><div><b>${c}/${t.li.length}</b><span>аудирование</span></div><div><b>${wn}/4</b><span>письмо</span></div></div>${mis?`<a class="btn wide" href="#review" style="margin-bottom:10px">Повторить ошибки (${mis})</a>`:''}<button class="btn red wide" data-act="report" data-t="${t.id}">Скопировать ответы для Claude</button><div id="repBox"></div><p class="note">Пришли ответы в чат — я проверю переводы и твой текст.</p>`;
+    nextLbl=nx?`Эпизод ${nx.ep}`:'К тесту'}
+  const foot=`<div class="foot"><div class="in"><button class="btn" data-act="prev" data-t="${t.id}" ${p.step?'':'disabled'} aria-label="Назад">${I.back.replace('<svg','<svg style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2"')}</button><button class="btn red next" data-act="next" data-t="${t.id}" ${nextOk?'':'disabled'}>${nextLbl} ${I.next}</button></div></div>`;
+  return `<div class="view" id="card">${label}${body}</div>${foot}`;
+}
+let YGQ={},ygW=null,ygLoading=false;
+function mountYG(){const el=document.getElementById('ygw');if(!el)return;if(!window.YG||!YG.Widget){if(!ygLoading){ygLoading=true;window.onYouglishAPIReady=()=>mountYG();const sc=document.createElement('script');sc.src='https://youglish.com/public/emb/widget.js';sc.async=true;sc.onerror=()=>{const e=document.getElementById('ygw');if(e)e.innerHTML='<p class="note" style="padding:14px">YouGlish не загрузился. Нажми ссылку ниже.</p>'};document.head.appendChild(sc)}return}
+ try{ygW=new YG.Widget('ygw',{width:el.clientWidth||360,components:9,autoStart:1,events:{}});ygW.fetch(el.dataset.q,'korean')}catch(e){el.innerHTML='<p class="note" style="padding:14px">Плеер не запустился. Нажми ссылку ниже.</p>'}}
+function freeCount(t){const v=(P(t.id).wr.free||'');const n=(v.match(new RegExp(t.wr.freeRe,'g'))||[]).length;const el=$('#cnt');if(el){el.textContent=`Форма ${t.wr.needL}: ${n} из ${t.wr.freeMin}`;el.classList.toggle('ok',n>=t.wr.freeMin)}}
+
+/* ============ СЛОВА ============ */
+let W={set:0,mode:'cards',q:[],i:0,flip:false,ok:0,quiz:null};{const c=T.find(t=>!(S.p[t.id]||{}).done);if(c)W.set=c.ep}
+function wpool(){return W.set?ALLW.filter(w=>w.ep===W.set):ALLW}
+function wstart(){const pool=wpool();const notKnown=pool.filter(w=>wl(w.ko)!==2);W.q=shuffle(notKnown.length?notKnown:pool);W.i=0;W.flip=false;W.ok=0;W.quiz=null}
+function vWords(){
+  if(!W.q.length)wstart();
+  const pool=wpool();const cnt=[pool.filter(w=>wl(w.ko)===undefined).length,pool.filter(w=>wl(w.ko)===0||wl(w.ko)===1).length,pool.filter(w=>wl(w.ko)===2).length];
+  let main='';
+  if(W.mode==='cards'){if(W.i>=W.q.length)main=`<div class="fc"><div class="fc-in"><div class="fc-face" style="position:relative;min-height:240px"><div class="big" style="font-size:28px">Круг пройден</div><div class="muted">Знал сразу: ${W.ok} из ${W.q.length}</div><button class="btn red" data-act="wagain">Ещё круг</button></div></div></div>`;else{const w=W.q[W.i];main=`<div class="muted small" style="font-weight:800">${W.i+1} / ${W.q.length} · эпизод ${w.ep}</div><div class="fc ${W.flip?'flip':''}"><div class="fc-in" data-act="wflip"><div class="fc-face front"><div class="big">${esc(w.ko)}</div><div class="hint">Нажми, чтобы перевернуть</div></div><div class="fc-face back"><div class="big" style="font-size:26px">${esc(w.ko)}</div><div class="tr">${esc(w.ru)}</div><div class="ex">${esc(w.ex)}</div><div class="muted">${esc(w.exr)}</div></div></div></div><div class="row" style="justify-content:center;margin-bottom:12px">${spk(w.ex)}<span class="muted small" style="font-weight:700">пример вслух</span></div><div class="two"><button class="btn no" data-act="wans" data-v="0">Не знаю</button><button class="btn yes" data-act="wans" data-v="1">Знаю</button></div>`}}
+  if(W.mode==='quiz'){if(!W.quiz||W.quiz.i!==W.i)W.quiz=W.i<W.q.length?mkQuiz(W.q[W.i]):null;
+    if(W.i>=W.q.length)main=`<div class="fc"><div class="fc-face" style="position:relative;min-height:220px"><div class="big" style="font-size:28px">${W.ok} из ${W.q.length}</div><div class="muted">верных ответов</div><button class="btn red" data-act="wagain">Ещё раз</button></div></div>`;
+    else{const z=W.quiz,w=W.q[W.i];main=`<div class="muted small" style="font-weight:800">${W.i+1} / ${W.q.length}</div><div class="row" style="margin:12px 0"><div class="qt kk" style="margin:0;font-size:30px">${esc(w.ko)}</div>${spk(w.ko)}</div><div class="opts">${z.o.map((o,k)=>{let c='';if(z.a!==undefined){if(o===w.ru)c='ok';else if(k===z.a)c='no'}return `<button class="opt ${c}" data-act="wq" data-k="${k}" ${z.a!==undefined?'disabled':''}><span class="n">${k+1}</span><span>${esc(o)}</span></button>`}).join('')}</div>${z.a!==undefined?`<div class="fbk ${z.o[z.a]===w.ru?'ok':'no'}"><b>${z.o[z.a]===w.ru?'Верно!':'Правильно: '+esc(w.ru)}</b><span class="kk">${esc(w.ex)}</span> — ${esc(w.exr)}</div><button class="btn red wide" style="margin-top:12px" data-act="wnext">Дальше</button>`:''}`}}
+  if(W.mode==='list')main=`<div class="wlist">${pool.map(w=>{const l=wl(w.ko);return `<div class="wrow">${spk(w.ex)}<div><div class="row" style="gap:8px"><span class="dot ${l===undefined?'':'l'+l}"></span><span class="k">${esc(w.ko)}</span></div><div class="r">${esc(w.ru)}</div><div class="e"><span class="kk">${esc(w.ex)}</span> — ${esc(w.exr)}</div></div></div>`}).join('')}</div><button class="btn wide" style="margin-top:12px" data-act="edvibeAll">Скопировать для Edvibe</button><div id="repBox"></div>`;
+  return `<div class="view"><h1 class="hi">Слова</h1><div class="stat3"><div><b>${cnt[0]}</b><span>новые</span></div><div><b>${cnt[1]}</b><span>учу</span></div><div><b style="color:var(--ok)">${cnt[2]}</b><span>знаю</span></div></div><div class="seg" role="group"><button data-act="wmode" data-m="cards" aria-pressed="${W.mode==='cards'}">Карточки</button><button data-act="wmode" data-m="quiz" aria-pressed="${W.mode==='quiz'}">Тест</button><button data-act="wmode" data-m="list" aria-pressed="${W.mode==='list'}">Список</button></div><div class="chips"><button data-act="wsetc" data-ep="0" aria-pressed="${!W.set}">Все ${ALLW.length}</button>${T.map(t=>`<button data-act="wsetc" data-ep="${t.ep}" aria-pressed="${W.set===t.ep}">Эп. ${t.ep}</button>`).join('')}</div>${main}</div>`;
+}
+function mkQuiz(w){const others=shuffle(ALLW.filter(x=>x.ru!==w.ru)).slice(0,3).map(x=>x.ru);return{i:W.i,o:shuffle([w.ru,...others]),a:undefined}}
+
+/* ============ ШПАРГАЛКА ============ */
+function vCheat(){
+  return `<div class="view"><h1 class="hi">Шпаргалка</h1><p class="muted" style="margin:0 0 14px">Все 9 формул на одном экране. Открой перед уроком или когда забыл.</p>${T.map(t=>`<details class="ch"><summary><span class="pk">${esc(t.ko)}</span><small>эп. ${t.ep}</small></summary><div class="body"><div style="font-weight:700;margin-bottom:10px">${esc(t.ru)}</div><div class="formula" style="font-size:17px">${t.th.f}</div><div class="frows">${t.th.rows.map(r=>`<div class="frow"><div class="fl">${esc(r[0])}</div><div class="fv">${esc(r.slice(1).join(' · '))}</div></div>`).join('')}</div><div class="exl">${spk(plain(t.hero[0]))}<div><div>${fmt(t.hero[0])}</div><div class="muted small">${esc(t.hero[1])}</div></div></div><div class="exl">${spk(plain(t.scenes[0].ko))}<div><div>${fmt(t.scenes[0].ko)}</div><div class="muted small">${esc(t.scenes[0].ru)}</div></div></div><a class="btn" style="margin-top:12px" href="#l-${t.id}">Открыть эпизод ${t.ep}</a></div></details>`).join('')}</div>`;
+}
+
+/* ============ ТЕСТ ============ */
+let TI=0;
+function vTest(){
+  const n=Object.keys(S.test).length;
+  if(TI<0||TI>=TEST.length){const ok=Object.values(S.test).filter(v=>v===0).length;const by={};Object.keys(S.test).forEach(i=>{if(S.test[i]!==0){const e=TEST[i][2];by[e]=(by[e]||0)+1}});
+    return `<div class="view"><div class="kicker">Итоговый тест</div><div class="bigpat">${ok} / ${TEST.length}</div><h2 class="cardh">${ok>=16?'Отлично — ты готов к урокам':ok>=12?'Хорошо. Повтори темы с ошибками':'Вернись к темам с ошибками и пройди снова'}</h2>${Object.keys(by).length?`<p class="muted">Ошибки по эпизодам:</p>${Object.keys(by).map(e=>`<a class="ep-card" href="#l-t${e}"><div class="ring"><b>${e}</b></div><div><div class="pk">${esc(T[e-1].ko)}</div><div class="st">ошибок: ${by[e]}</div></div>${I.chev}</a>`).join('')}`:''}<button class="btn red wide" data-act="report">Скопировать результаты для Claude</button><div id="repBox"></div><button class="btn wide" style="margin-top:10px" data-act="treset">Пройти заново</button><div class="sec"><h2>Перевод</h2>${[['Подскажите, пожалуйста, дорогу.','길을 알려 주세요.'],['Если будет время, давай встретимся.','시간이 있으면 만나요.'],['Можно здесь сесть?','여기에 앉아도 돼요?'],['Я пришёл в библиотеку почитать книгу.','책을 읽으러 도서관에 왔어요.']].map((x,k)=>`<div class="frow" style="margin-bottom:8px"><div style="font-weight:700">${esc(x[0])}</div><button class="btn" style="min-height:40px;margin-top:8px" data-act="reveal" data-x="ta${k}">Показать ответ</button><div id="ta${k}" hidden class="fv" style="margin-top:8px">${esc(x[1])}</div></div>`).join('')}</div></div>`}
+  const q=TEST[TI];const ch=S.test[TI];const a=ch!==undefined;const ord=order('test'+TI,4);
+  return `<div class="view"><div class="plabel"><span>Итоговый тест · ${TI+1}/${TEST.length}</span><span>${Object.values(S.test).filter(v=>v===0).length} верно</span></div><div class="qt kk">${esc(q[0])}</div><div class="opts">${ord.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===ch)c='no'}return `<button class="opt ${c}" data-act="tpick" data-o="${oi}" ${a?'disabled':''}><span class="n">${k+1}</span><span>${esc(q[1][oi])}</span></button>`}).join('')}</div>${a?`<div class="fbk ${ch===0?'ok':'no'}"><b>${ch===0?'Верно!':'Правильно: '+esc(q[1][0])}</b>Тема — эпизод ${q[2]}: ${esc(T[q[2]-1].ko)}</div>`:''}</div><div class="foot"><div class="in"><button class="btn" data-act="tprev" ${TI?'':'disabled'} aria-label="Назад">${I.back.replace('<svg','<svg style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2"')}</button><button class="btn red next" data-act="tnext">${a?(TI===TEST.length-1?'Результат':'Далее'):'Пропустить'} ${I.next}</button></div></div>`;
+}
+
+/* ============ ПОВТОР ОШИБОК ============ */
+let R=null;
+function vReview(){
+  if(!R){R={items:mistakes(),i:0,ans:{},fixed:0}}
+  if(!R.items.length)return `<div class="view"><h1 class="hi">Повтор ошибок</h1><div class="fc"><div class="fc-face" style="position:relative;min-height:220px"><div class="big" style="font-size:28px">Ошибок нет</div><div class="muted">Пройди урок или тест — ошибки появятся здесь.</div><a class="btn red" href="#lessons">К эпизодам</a></div></div></div>`;
+  if(R.i>=R.items.length)return `<div class="view"><h1 class="hi">Повтор ошибок</h1><div class="fc"><div class="fc-face" style="position:relative;min-height:220px"><div class="big" style="font-size:30px">Исправлено: ${R.fixed} из ${R.items.length}</div><div class="muted">Исправленные ушли из списка ошибок.</div><button class="btn red" data-act="ragain">Ещё раз оставшиеся</button></div></div></div>`;
+  const it=R.items[R.i];let q,opts,correctTxt,extra='';
+  if(it.b==='test'){const x=TEST[it.i];q=x[0];opts=x[1];extra=`Эпизод ${x[2]}`}else{const t=T.find(x=>x.id===it.t);const x=t[it.b][it.i];q=x.q;opts=x.o;extra=`Эпизод ${t.ep} · ${it.b==='li'?'аудирование':'практика'}`;if(it.b==='li')extra+=`</div><div class="dlg">${x.d.map(l=>`<div><b>${l[0]}</b><span>${esc(l[1])}</span></div>`).join('')}`}
+  const ch=R.ans[R.i];const a=ch!==undefined;const ord=order('r'+it.t+it.b+it.i,opts.length);
+  return `<div class="view"><div class="plabel"><span>Повтор ошибок · ${R.i+1}/${R.items.length}</span><span>исправлено ${R.fixed}</span></div><div class="kicker">${extra}</div><div class="qt ${it.b==='li'?'':'kk'}">${esc(q)}</div><div class="opts">${ord.map((oi,k)=>{let c='';if(a){if(oi===0)c='ok';else if(oi===ch)c='no'}return `<button class="opt ${c}" data-act="rpick" data-o="${oi}" ${a?'disabled':''}><span class="n">${k+1}</span><span>${esc(opts[oi])}</span></button>`}).join('')}</div>${a?`<div class="fbk ${ch===0?'ok':'no'}"><b>${ch===0?'Исправлено!':'Правильно: '+esc(opts[0])}</b></div>`:''}</div><div class="foot"><div class="in"><button class="btn red next" data-act="rnext">${a?'Далее':'Пропустить'} ${I.next}</button></div></div>`;
+}
+
+/* ============ ОТЧЁТ ============ */
+function report(only){
+  const d=new Date();const out=['Дава · сайт 초급2 · '+d.getDate()+'.'+(d.getMonth()+1)];
+  T.forEach(t=>{if(only&&t.id!==only)return;const p=S.p[t.id];if(!p)return;const [a,b]=sc(t,'mc'),[c,e]=sc(t,'li');const wr=p.wr||{};if(!(b||e||Object.values(wr).some(v=>v&&v.trim())))return;
+    out.push('','Эпизод '+t.ep+' '+t.ko+': практика '+a+'/'+b+', аудирование '+c+'/'+e);
+    const wrong=Object.keys(p.mc||{}).filter(k=>p.mc[k]!==0).map(k=>'№'+(+k+1)+' «'+t.mc[k].o[p.mc[k]]+'»');if(wrong.length)out.push('Ошибки: '+wrong.join('; '));
+    t.wr.tr.forEach((x,k)=>{const v=(wr['tr'+k]||'').trim();if(v)out.push('Перевод '+(k+1)+' ('+x[0]+'): '+v)});
+    if((wr.free||'').trim())out.push('Свой текст: '+wr.free.trim())});
+  if(!only&&Object.keys(S.test).length){out.push('','Итоговый тест: '+Object.values(S.test).filter(v=>v===0).length+'/'+Object.keys(S.test).length)}
+  if(!only)out.push('Слова: знаю '+ALLW.filter(w=>wl(w.ko)===2).length+' из '+ALLW.length);
+  return out.length>2||only?out.join('\n'):'';
+}
+function copyOut(text){const box=document.getElementById('repBox');const show=()=>{if(box){box.innerHTML='<p class="note">Скопируй вручную: выдели текст ниже.</p><textarea readonly style="min-height:160px;font-size:14px;margin-top:6px"></textarea>';const ta=box.querySelector('textarea');ta.value=text;ta.focus();ta.select()}};try{navigator.clipboard.writeText(text).then(()=>toast('Скопировано. Вставь в чат с Claude.'),show)}catch(e){show()}}
+
+/* ============ ЛИСТ «РАЗДЕЛЫ» ============ */
+function openJump(t){const st=steps(t);const p=P(t.id);$('#sheet').innerHTML=`<div class="sheet-bg" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Разделы урока"><h3>Эпизод ${t.ep}: разделы</h3><div class="jump">${GN.map((n,g)=>{const first=st.findIndex(x=>x.g===g);const c=st.filter(x=>x.g===g).length;return `<button data-act="jumpto" data-t="${t.id}" data-s="${first}">${n}<small>${c>1?c+' шагов':''}${first<=p.step?' · пройдено':''}</small></button>`}).join('')}</div></div></div>`}
+
+/* ============ РОУТЕР ============ */
+function route(keep){
+  stopAll();SAY=[];$('#sheet').innerHTML='';
+  const h=(location.hash||'#today').slice(1);const app=$('#app');app.classList.remove('player');const y=window.scrollY;
+  const plain_top=title=>setTop(`<div class="logo">한</div><div class="ttl">${title}</div>${speedBtn()}`);
+  if(h.startsWith('l-')){const t=T.find(x=>x.id===h.slice(2));if(t){app.classList.add('player');setTabs(null);app.innerHTML=vPlayer(t);document.title='Эпизод '+t.ep+' · '+t.ko;if(steps(t)[P(t.id).step].k==='free')freeCount(t);if(steps(t)[P(t.id).step].k==='live')mountYG();window.scrollTo(0,keep?y:0);return}}
+  if(h==='test'){app.classList.add('player');setTabs(null);app.innerHTML=vTest();setTop(`<button class="ib" data-act="go" data-h="today" aria-label="Закрыть">${I.close}</button><div class="ttl">Итоговый тест</div>${speedBtn()}`)}
+  else if(h==='review'){app.classList.add('player');setTabs(null);setTop(`<button class="ib" data-act="go" data-h="today" aria-label="Закрыть">${I.close}</button><div class="ttl">Повтор ошибок</div>${speedBtn()}`);app.innerHTML=vReview()}
+  else if(h==='lessons'){setTabs('lessons');plain_top('Эпизоды');app.innerHTML=vLessons()}
+  else if(h==='words'){setTabs('words');plain_top('Слова');app.innerHTML=vWords()}
+  else if(h==='cheat'){setTabs('cheat');plain_top('Шпаргалка');app.innerHTML=vCheat()}
+  else{setTabs('today');plain_top('초급2 · уроки 1–11');app.innerHTML=vToday()}
+  document.title='Корейский 초급2: уроки 1–11';
+  window.scrollTo(0,keep?y:0);
+}
+const rerender=()=>route(true);
+function go(h){if(location.hash==='#'+h)route(false);else location.hash=h}
+function stepTo(t,n){const p=P(t.id);p.step=Math.max(0,Math.min(steps(t).length-1,n));save();route(false)}
+
+/* ============ СОБЫТИЯ ============ */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;const t=b.dataset.t?T.find(x=>x.id===b.dataset.t):null;
+  if(a==='ygq'){YGQ[b.dataset.t]=+b.dataset.k;rerender();return}
+  if(a==='ygnext'){try{ygW&&ygW.next()}catch(e){}return}
+  if(a==='ygprev'){try{ygW&&ygW.previous()}catch(e){}return}
+  if(a==='ygrep'){try{ygW&&ygW.replay()}catch(e){}return}
+  if(a==='say'){e.stopPropagation();say(SAY[+b.dataset.s]||[],b);return}
+  if(a==='slow'){S.slow=!S.slow;save();document.querySelectorAll('.speed').forEach(x=>{x.setAttribute('aria-pressed',S.slow);x.textContent=S.slow?'0.75×':'1×'});toast(S.slow?'Медленная озвучка':'Обычная скорость');return}
+  if(a==='go'){go(b.dataset.h);return}
+  if(a==='next'){const p=P(t.id),st=steps(t);if(st[p.step].k==='done'){const nx=T[T.indexOf(t)+1];go(nx?'l-'+nx.id:'test');return}stepTo(t,p.step+1);return}
+  if(a==='prev'){stepTo(t,P(t.id).step-1);return}
+  if(a==='jumpmenu'){openJump(t);return}
+  if(a==='jumpto'){stepTo(t,+b.dataset.s);return}
+  if(a==='closesheet'){if(e.target===b)$('#sheet').innerHTML='';return}
+  if(a==='pick'){const p=P(t.id);p[b.dataset.b][b.dataset.q]=+b.dataset.o;touchDay();save();rerender();return}
+  if(a==='hidetr'){S.hideTr=b.checked;save();$('#wl').classList.toggle('hide',b.checked);return}
+  if(a==='peek'){b.classList.toggle('peek');return}
+  if(a==='chk'){const k=+b.dataset.k,x=t.wr.tr[k],v=(P(t.id).wr['tr'+k]||'').trim(),fb=$('#fb');if(!v){fb.innerHTML='<div class="fbk mid">Сначала напиши перевод.</div>';return}touchDay();save();const same=x[1].some(m=>norm(m)===norm(v)),form=new RegExp(t.wr.need).test(v);fb.innerHTML=same?`<div class="fbk ok"><b>Совпадает с образцом!</b><span class="kk">${esc(x[1][0])}.</span></div>`:form?`<div class="fbk mid"><b>Форма ${esc(t.wr.needL)} есть</b>Сверь с образцом: <span class="kk" style="font-weight:700">${esc(x[1][0])}.</span> Если слова другие, пришли мне — проверю.</div>`:`<div class="fbk no"><b>Не вижу формы ${esc(t.wr.needL)}</b>Образец: <span class="kk">${esc(x[1][0])}.</span></div>`;return}
+  if(a==='model'){const x=t.wr.tr[+b.dataset.k];$('#fb').innerHTML=`<div class="fbk mid"><b>Образец</b><span class="kk" style="font-size:17px">${esc(x[1][0])}.</span>${x[1].length>1?`<div class="muted small" style="margin-top:4px">Тоже верно: <span class="kk">${esc(x[1].slice(1).join(' / '))}</span></div>`:''}</div>`;return}
+  if(a==='edvibe'){copyOut(t.words.map(w=>w[0]+' — '+w[1]+'. Пр.: '+w[2]+' = '+w[3]).join('\n'));return}
+  if(a==='edvibeAll'){copyOut(wpool().map(w=>w.ko+' — '+w.ru+'. Пр.: '+w.ex+' = '+w.exr).join('\n'));return}
+  if(a==='wset'){W.set=+b.dataset.ep;W.mode='cards';W.q=[];return}
+  if(a==='report'){const r=report(b.dataset.t);if(!r){toast('Пока нечего копировать.');return}copyOut(r);return}
+  if(a==='wipe'){if(b.dataset.sure){S={p:{},test:{},slow:S.slow,w:{},days:{}};save();toast('Прогресс сброшен');route(false)}else{b.dataset.sure='1';b.textContent='Точно сбросить? Нажми ещё раз';b.classList.add('red')}return}
+  if(a==='wmode'){W.mode=b.dataset.m;wstart();rerender();return}
+  if(a==='wsetc'){W.set=+b.dataset.ep;wstart();rerender();return}
+  if(a==='wflip'){W.flip=!W.flip;rerender();return}
+  if(a==='wans'){const w=W.q[W.i];const l=wl(w.ko);if(b.dataset.v==='1'){S.w[w.ko]=l===undefined?2:Math.min(2,l+1);W.ok++}else S.w[w.ko]=0;touchDay();save();W.i++;W.flip=false;rerender();return}
+  if(a==='wagain'){wstart();rerender();return}
+  if(a==='wq'){const z=W.quiz,w=W.q[W.i];z.a=+b.dataset.k;const right=z.o[z.a]===w.ru;if(right){W.ok++;const l=wl(w.ko);S.w[w.ko]=l===undefined?1:Math.min(2,l+1)}else S.w[w.ko]=0;touchDay();save();rerender();return}
+  if(a==='wnext'){W.i++;rerender();return}
+  if(a==='tpick'){S.test[TI]=+b.dataset.o;touchDay();save();rerender();return}
+  if(a==='tnext'){TI++;if(TI>=TEST.length)TI=-1;route(false);return}
+  if(a==='tprev'){TI=Math.max(0,TI-1);route(false);return}
+  if(a==='treset'){S.test={};TI=0;save();route(false);return}
+  if(a==='reveal'){const el=document.getElementById(b.dataset.x);if(el)el.hidden=!el.hidden;return}
+  if(a==='rpick'){const it=R.items[R.i];const o=+b.dataset.o;R.ans[R.i]=o;if(o===0){R.fixed++;if(it.b==='test')S.test[it.i]=0;else P(it.t)[it.b][it.i]=0;touchDay();save()}rerender();return}
+  if(a==='rnext'){R.i++;route(false);return}
+  if(a==='ragain'){R=null;route(false);return}
+});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-in="wr"]');if(!el)return;const t=T.find(x=>x.id===el.dataset.t);P(t.id).wr[el.dataset.k]=el.value;save();if(el.dataset.k==='free')freeCount(t)});
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;const n=$('.foot .next'),pv=$('.foot [data-act=prev],.foot [data-act=tprev]');if(e.key==='ArrowRight'&&n){n.click()}if(e.key==='ArrowLeft'&&pv&&!pv.disabled){pv.click()}});
+window.addEventListener('hashchange',()=>{const h=location.hash;if(h==='#review')R=null;if(h==='#test'){TI=Object.keys(S.test).length===TEST.length?-1:Math.max(0,Math.min(TI<0?0:TI,TEST.length-1))}if(h==='#words'&&!W.q.length)wstart();route(false)});
+if(Object.keys(S.test).length===TEST.length)TI=-1;
+route(false);
+}
+</script>
+</body>
+</html>
