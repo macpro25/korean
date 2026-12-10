@@ -521,10 +521,13 @@ function say(lines,btn){
   if(TTS){TTS.speak(lines.map(l=>({text:l[1],voice:l[0]==='B'?'rounded':'airy',language:'ko',rate}))).then(done,done);return}
   const ss=window.speechSynthesis;
   if(!ss||typeof SpeechSynthesisUtterance==='undefined'){done();toast('Здесь нет озвучки. Текст есть на экране.');return}
-  const vs=ss.getVoices().filter(v=>/^ko/i.test(v.lang));
-  lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang='ko-KR';if(vs.length)u.voice=vs[l[0]==='B'&&vs.length>1?1:0];u.pitch=l[0]==='B'?1.3:1;u.rate=rate*.95;if(i===lines.length-1){u.onend=done;u.onerror=done}ss.speak(u)});
+  const vs=koVoices();const v1=vs.find(v=>v.name===S.voice)||vs[0],v2=vs.find(v=>v!==v1&&vScore(v)>=vScore(v1)-1)||v1;
+  lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang='ko-KR';const vv=l[0]==='B'?v2:v1;if(vv)u.voice=vv;u.pitch=l[0]==='B'&&v2===v1?1.15:1;u.rate=rate*.95;if(i===lines.length-1){u.onend=done;u.onerror=done}ss.speak(u)});
 }
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+function vScore(v){let n=0;if(/premium|enhanced|neural|natural|online|улучш|высок/i.test(v.name))n+=4;if(/google/i.test(v.name))n+=2;if(/yuna|sora|minsu|heami|jinho|suhyun/i.test(v.name))n+=1;if(v.localService===false)n+=1;return n}
+function koVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}}
+try{speechSynthesis.onvoiceschanged=()=>{if(location.hash==='#today'||!location.hash)rerender()}}catch(e){}
 const spk=text=>`<button class="spk" data-act="say" data-s="${reg([['A',text]])}" aria-label="Озвучить">${I.spk}</button>`;
 const screen=(tag,ko,ru,lines)=>`<div class="screen"><div class="tag">${esc(tag)}</div><button class="play" data-act="say" data-s="${reg(lines)}" aria-label="Озвучить фразу">${I.play}</button><div class="subs"><div class="s1">${fmt(ko)}</div><div class="s2">${esc(ru)}</div></div></div>`;
 
@@ -555,6 +558,7 @@ function vToday(){
   ${t&&pl&&pl!==t?`<p class="note">По плану на сегодня эпизод ${pl.ep} (${esc(pl.ko)}). Не страшно: иди по порядку, план подстроится.</p>`:''}
   <div class="tiles"><a class="tile" href="#review"><b style="color:${mis?'var(--red)':'inherit'}">${mis}</b><span>${mis?'ошибок на повтор':'ошибок нет'}</span></a><a class="tile" href="#words"><b>${known}<small style="font-size:14px;color:var(--mute)">/${ALLW.length}</small></b><span>слов знаю</span></a><a class="tile" href="#cheat"><b>9</b><span>формул в шпаргалке</span></a></div>
   <div class="sec"><h2>План на 10 дней</h2><div class="days">${dd.map(x=>`<a class="day ${S.days[x.k]?'on':''} ${x.k===today?'now':''}" href="${x.t?'#l-'+x.t.id:'#test'}"><small>${x.d.toLocaleDateString('ru-RU',{weekday:'short'})}</small><b>${x.d.getDate()}</b><small>${x.t?'эп. '+x.t.ep:'тест'}</small><i></i></a>`).join('')}</div><p class="note">Зелёная точка — в этот день ты занимался. Красная рамка — сегодня.</p></div>
+  <div class="sec"><h2>Голос озвучки</h2>${(()=>{const vs=koVoices();if(TTS)return '<p class="muted" style="margin:0">Озвучивает голос Claude.</p>';if(!vs.length)return '<p class="muted" style="margin:0">На этом устройстве нет корейского голоса. Как добавить хороший — ниже.</p>';return `<div class="row"><select id="vsel" data-in="voice" style="flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Manrope,sans-serif;padding:0 12px">${vs.map(v=>`<option ${v.name===(S.voice||vs[0].name)?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button class="btn red" data-act="say" data-s="${reg([['A','안녕하세요. 오늘도 같이 공부해요!']])}">Проверить</button></div>`})()}<details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer">Как сделать голос живым (2 минуты)</summary><p class="muted" style="margin:8px 0 0"><b>iPhone:</b> Настройки → Универсальный доступ → Устный контент → Голоса → Корейский → <b>Yuna (улучшенный)</b> или <b>Premium</b> → скачать. Потом выбери его здесь.<br><b>Android:</b> Настройки → Синтез речи (Google) → Языки → Корейский → скачать голос высокого качества.</p></details></div>
   <div class="sec"><h2>Как устроен урок</h2><p class="muted" style="margin:0">Урок — это около 23 коротких шагов, по одному экрану на каждый. Внизу всегда кнопка «Далее». Прогресс сохраняется сам: закрыл — потом продолжишь с того же места.</p></div>
   </div>`;
 }
@@ -724,6 +728,7 @@ document.addEventListener('click',e=>{
   if(a==='rnext'){R.i++;route(false);return}
   if(a==='ragain'){R=null;route(false);return}
 });
+document.addEventListener('change',e=>{if(e.target.id==='vsel'){S.voice=e.target.value;save();toast('Голос выбран')}});
 document.addEventListener('input',e=>{const el=e.target.closest('[data-in="wr"]');if(!el)return;const t=T.find(x=>x.id===el.dataset.t);P(t.id).wr[el.dataset.k]=el.value;save();if(el.dataset.k==='free')freeCount(t)});
 document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;const n=$('.foot .next'),pv=$('.foot [data-act=prev],.foot [data-act=tprev]');if(e.key==='ArrowRight'&&n){n.click()}if(e.key==='ArrowLeft'&&pv&&!pv.disabled){pv.click()}});
 window.addEventListener('hashchange',()=>{const h=location.hash;if(h==='#review')R=null;if(h==='#test'){TI=Object.keys(S.test).length===TEST.length?-1:Math.max(0,Math.min(TI<0?0:TI,TEST.length-1))}if(h==='#words'&&!W.q.length)wstart();route(false)});
